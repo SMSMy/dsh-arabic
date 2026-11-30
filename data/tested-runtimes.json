@@ -6,6 +6,8 @@
     { "version": "0.2.1-alpha.2", "tested": "2026-10-16" },
     { "version": "0.2.1-alpha.5", "tested": "2026-10-17" },
     { "version": "0.2.1-rc.1", "tested": "2026-10-17" },
-    { "version": "0.2.1-rc.2", "tested": "2026-10-17" }
+    { "version": "0.2.1-rc.2", "tested": "2026-10-17" },
+    { "version": "0.2.2-rc.5", "tested": "2026-11-22" },
+    { "version": "0.2.3-alpha.2", "tested": "2026-11-22", "basis": "published packages: this release has no desktop build, so the five integration surfaces were read from the shipped npm code rather than exercised in a running app" }
   ]
 }

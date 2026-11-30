@@ -144,7 +144,7 @@ const check = (id, claim, ok, evidence) => {
 /* 13 — the activity mirror names what the shipped build renders */
 {
   const idx = read('index.js')
-  const shapes = ['[class*="_sweep_"]', '[class*="_highlight_"]', '[data-dsh-arabic-locale="ar"]'].filter((s) => !idx.includes(s))
+  const shapes = ['[class*="_sweep"]', '[class*="_highlight"]', '[data-dsh-arabic-locale="ar"]'].filter((s) => !idx.includes(s))
   check('13', 'the activity mirror matches the hashed class names the frontend renders',
     shapes.length === 0,
     shapes.length

@@ -145,7 +145,7 @@ Registered through the official locale service (`ctx.locale.addLanguage` +
 `ctx.locale.register`), which is the mechanism the app itself uses — no DOM
 string replacement, no monkey-patching:
 
-- **60 namespaces / 3,307 keys** taken from the official DSH source
+- **73 namespaces / 4,810 keys** taken from the official DSH source
 - keys we do not translate fall back to English automatically (`fallback: 'en'`)
 - pick **العربية** in *Settings → General → Language*
 
@@ -258,7 +258,7 @@ a future slot change can never take the language pack down with it.
 | `data/overrides.json` | pinned wording where parallel batches disagreed |
 | `data/term-map.json` | term normalization applied to every value in the pipeline |
 | `data/bidi-decisions.json` | every live-status isolation, and every mixed-script value, with its reason |
-| `data/shimmer-pins.json` | the hashed class and keyframe names the activity mirror was verified against |
+| `data/shimmer-pins.json` | the layer stems behind the hashed class and keyframe names the activity mirror was verified against |
 | `scripts/extract-catalog.mjs` | regenerates `data/en-catalog.json` from the official upstream sources (`npm run extract`) |
 | `scripts/status.mjs` | coverage against the recorded upstream revision (`npm run status`) |
 | `scripts/build-client.mjs` | validates the pack and regenerates `lib/client.js` (`--check` for CI) |
@@ -272,7 +272,7 @@ a future slot change can never take the language pack down with it.
 | `CHANGELOG.md` | what changed in each release, and which report drove it |
 | `scripts/check-docs.mjs` | fails when a count in the docs disagrees with the suites |
 | `scripts/check-bidi-family.mjs` | fails, naming the key, on an unrecorded live-status isolation |
-| `scripts/check-shimmer-pins.mjs` | re-verifies the activity-mirror names against an installed `app.asar` (release step) |
+| `scripts/check-shimmer-pins.mjs` | re-verifies the activity-mirror stems against an installed `app.asar` or an unpacked published package (release step) |
 | `AUDIT.md` | how the project was built: every step, command and gate result |
 | `CONTRIBUTING.md` | how to add or fix a translation, and the checks CI runs |
 | `tests/verify-rtl.mjs` | 67 behavioural checks of the bidi layer on a DOM shim |

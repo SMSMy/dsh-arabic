@@ -130,8 +130,8 @@
   "workspace#archive.confirm.other.one": "{n} عنصر عمل آخر ({kind})",
   "workspace#archive.confirm.other.other": "{n} عناصر عمل أخرى ({kind})",
   "workspace#archive.confirm.pending": "جارٍ الإيقاف والأرشفة…",
-  "workspace#archive.confirm.schedules.one": "{n} تذكير مجدول: {names}",
-  "workspace#archive.confirm.schedules.other": "{n} تذكيرات مجدولة: {names}",
+  "workspace#archive.confirm.schedules.one": "{n} مهمة آلية مجدولة: {names}",
+  "workspace#archive.confirm.schedules.other": "{n} مهام آلية مجدولة: {names}",
   "workspace#archive.confirm.subagents.one": "{n} وكيل فرعي قيد التشغيل: {names}",
   "workspace#archive.confirm.subagents.other": "{n} وكلاء فرعيون قيد التشغيل: {names}",
   "workspace#archive.confirm.title": "إيقاف هذه الجلسة وأرشفتها؟",
@@ -197,6 +197,5 @@
   "workspace#shortcut.noSession": "اختر جلسة أولًا",
   "workspace#status.compact.answer": "الإجابة",
   "workspace#status.compact.approval": "الموافقة",
-  "workspace#status.compact.planReview": "مراجعة الخطة",
-  "workspace#status.completed": "مكتمل"
+  "workspace#status.compact.planReview": "مراجعة الخطة"
 }

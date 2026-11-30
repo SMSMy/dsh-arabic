@@ -3,6 +3,73 @@
 Every release below is published to npm through trusted publishing (OIDC) with a
 provenance attestation, and every one carries the suite results it was cut from.
 
+## 0.4.7 — 2026-11-22
+
+The pack now speaks for the whole interface: **73 namespaces / 4,810 strings,
+100% translated.** The activity mirror survives the build that moved the
+CSS-module hash, and the runtime record covers the 0.2.2 line and the audited
+0.2.3 alpha.
+
+- **the 0.2.3 catalog is translated end to end.** The official key set grew from
+  60 namespaces / 3,307 keys to 73 / 4,810, so 1,877 new strings were translated
+  and 374 strings the source dropped were retired from the chunks. Eighteen
+  namespaces are new, the largest being `forgePanel` (577), `liveshare` (223),
+  `stats` (177), `schedule.catalog` (103), `pluginMarket` (95), `pluginManager`
+  (88), `cuaPermissions` (73) and `settings.models` (63).
+- **30 strings that upstream reworded were re-read rather than left stale.** The
+  English changed under an existing translation in 69 places; 30 of those changed
+  meaning, not just capitalisation, and were rewritten — "reminder" became
+  "automation task" (مهمة آلية), the agent-team surface became a task board
+  (لوحة المهام), a schedule's "original session" became its linked session
+  (الجلسة المرتبطة), and the three agent-preset guides were rewritten against
+  their new text.
+- **the published strings obey the shipped gate.** Every one of the 176 values
+  carrying `{count}` is pinned in `data/plural-pins.json` after a reading of each
+  sentence, the consistency lint reports 0 findings, and the 26 values that stay
+  Latin are pure placeholders, URLs, brand names or symbols — no untranslated
+  prose. Two stale `overrides.json` entries for ids the source dropped were
+  removed.
+- **the shimmer selectors key on the layer stem, not the hash position.** DSH
+  0.2.3-alpha.2 flips CSS-module naming: through 0.2.2-rc.5 a layer reached the DOM
+  as `_sweep_1rdzk_34`, from the alpha it is `_5MqLya_sweep`, and its stylesheet is
+  installed from the frontend bundle at mount instead of served as a static `.css`.
+  The old `[class*="_sweep_"]` / `[class*="_highlight_"]` attributes matched only the
+  first layout, so the mirror would have gone silently dead on the next desktop
+  build. They are now `[class*="_sweep"]` / `[class*="_highlight"]`, which match both.
+- **`data/shimmer-pins.json` pins the stem.** A full class name is rebuilt on every
+  build and cannot be a contract, so the record now holds `stems`, the keyframe
+  fragments, and the two observed layouts (`0.2.1-rc.2` suffix, `0.2.3-alpha.2`
+  prefix) as history. `scripts/check-shimmer-pins.mjs` reads both served assets —
+  whichever carries the module CSS answers — and passes 12/12 on the installed
+  `0.2.2-rc.5` archive and 12/12 on the `0.2.3-alpha.2` package assets.
+- **the question-card gate reads shape, not a literal line.** It was failing on the
+  installed `0.2.2-rc.5` while the card contract still held: the needles came from
+  `0.2.1-rc.2` bundle formatting (`)("header", {`), and that build quotes JSX tags
+  with backticks and prefix-hashes its classes (`.wnLwla_option`). It now matches the
+  bare `data-question-key`, a quoted landmark tag, and a
+  `.<hash>_<key>{…display:flex}` rule: 9/9 on `0.2.2-rc.5` and 9/9 on
+  `0.2.3-alpha.2`. `data/card-pins.json` records `0.2.3-alpha.2` / 2026-11-22.
+- **both pin scripts accept an unpacked package.** A release with no desktop build
+  has no `app.asar`, so the same checks read the published tarball — which is how
+  `0.2.3-alpha.2` was verified.
+- **the runtime record covers what was checked.** `data/tested-runtimes.json` gains
+  `0.2.2-rc.5` (the installed desktop build) and `0.2.3-alpha.2` with its basis: that
+  release ships no desktop build, so the integration surfaces were read from the
+  published packages. The peer gate's policy fixtures are now derived from the
+  record, so adding a runtime cannot leave a stale expectation behind.
+- **the other surfaces are unchanged on the alpha.** `webserver/index-inject` still
+  takes `{kind:'style'}` and `{kind:'script',placement}` rows, `webServer.register`
+  still takes `{kind:'prefix',path,handler}`, the client contract is still
+  `window.__ModuleLoader__.load({id,factory})` with `dsh.client.platform: "web"`, and
+  `ctx.locale.addLanguage` plus the three-argument `ctx.locale.register` are still the
+  language-pack entry points — so nothing else needed changing.
+
+Cut from: 73 namespaces / 4,810 strings at 100% · direction 67 · locale 32 ·
+golden 45 · fonts 28 · 176 `{count}` values pinned · consistency lint 0 findings ·
+bench 1034 style reads (baseline 1034) · browser 10/10 · docs 0 mismatches ·
+shimmer 12/12 and card 9/9 on both the installed 0.2.2-rc.5 and the 0.2.3-alpha.2
+packages · peer pass · verify-fixes 14/14.
+
 ## 0.4.6 — 2026-10-17
 
 The settings row's host modules are now explicitly optional, and its failure is

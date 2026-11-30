@@ -261,23 +261,26 @@ input[dir="rtl"] {
 
    Two things decide whether any of it lands, and both were measured against the
    shipped app rather than assumed:
-   - the class names. The build renames every CSS module class, so the app's
-     .sweep reaches the DOM as _sweep_1rdzk_34 and a bare .sweep selector matches
-     nothing in production. The attribute pattern below is what matches; the plain
-     class is kept for the DOM shim and for builds that keep the names, and
-     data/shimmer-pins.json records what this was verified against;
+   - the class names. The build renames every CSS module class, and the hash sits
+     on either side of the layer name depending on the build: 0.2.2-rc.5 ships
+     _sweep_1rdzk_34 while 0.2.3-alpha.2 ships _5MqLya_sweep, whose stylesheet is
+     installed from the frontend bundle at mount instead of being served as a
+     static .css. A bare .sweep selector matches neither, so the attribute pattern
+     below keys on the layer stem alone and matches both layouts; the plain class
+     is kept for the DOM shim, and data/shimmer-pins.json records the stems this
+     was verified against;
    - the locale gate. html:lang(ar) works because the app points the html lang
      attribute at the active locale — the right semantic source. The
      data-dsh-arabic-locale attribute is ours, written by the browser half from the
      same locale snapshot, so a change upstream cannot quietly kill the mirror. */
-html:lang(ar) :is(.sweep, [class*="_sweep_"]),
-[data-dsh-arabic-locale="ar"] :is(.sweep, [class*="_sweep_"]) {
+html:lang(ar) :is(.sweep, [class*="_sweep"]),
+[data-dsh-arabic-locale="ar"] :is(.sweep, [class*="_sweep"]) {
   animation-name: dsh-arabic-shimmer-sweep;
   transform: translateX(100%);
   mask-image: linear-gradient(75deg, transparent 0%, black 40% 60%, transparent 100%);
 }
-html:lang(ar) :is(.highlight, [class*="_highlight_"]),
-[data-dsh-arabic-locale="ar"] :is(.highlight, [class*="_highlight_"]) {
+html:lang(ar) :is(.highlight, [class*="_highlight"]),
+[data-dsh-arabic-locale="ar"] :is(.highlight, [class*="_highlight"]) {
   animation-name: dsh-arabic-shimmer-highlight;
   transform: translateX(-100%);
 }

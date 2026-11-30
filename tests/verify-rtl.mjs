@@ -444,7 +444,7 @@ check(
 )
 check('CSS keeps code LTR', styleRow.text.includes('direction: ltr'))
 check('CSS mirrors the activity shimmer for Arabic', /html:lang\(ar\)[^{]*\bsweep\b/.test(styleRow.text) && /dsh-arabic-shimmer-sweep/.test(styleRow.text))
-check('the mirror also matches the hashed class the shipped build renders', /\[class\*="_sweep_"\]/.test(styleRow.text) && /\[class\*="_highlight_"\]/.test(styleRow.text), 'CSS modules are renamed at build time: the app ships _sweep_1rdzk_34, not .sweep')
+check('the mirror also matches the hashed class the shipped build renders', /\[class\*="_sweep"\]/.test(styleRow.text) && /\[class\*="_highlight"\]/.test(styleRow.text), 'CSS modules are renamed at build time and the hash moved sides: _sweep_1rdzk_34 through 0.2.2-rc.5, _5MqLya_sweep from 0.2.3-alpha.2 — the stem is the contract')
 check('the mirror has a locale gate this plugin owns', /\[data-dsh-arabic-locale="ar"\]/.test(styleRow.text))
 check('CSS mirrors both shimmer layers together', /html:lang\(ar\)[^{]*\bhighlight\b/.test(styleRow.text) && /dsh-arabic-shimmer-highlight/.test(styleRow.text) && !/animation-direction:\s*reverse/.test(styleRow.text))
 check('the mirror never re-declares timing, so reduced motion keeps working', !/\banimation\s*:/.test(styleRow.text) && !/animation-(duration|delay|timing-function|iteration-count)\s*:/.test(styleRow.text))

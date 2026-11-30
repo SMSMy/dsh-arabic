@@ -29,7 +29,7 @@ shas — readable while it flips the prose.
     order, while a control never does — the card's number badge and buttons keep the
     sides the design gave them;
   - a `dir` set by the app or the author is **never** overridden.
-- **A full Arabic interface pack** — 3,307 strings across 60 namespaces,
+- **A full Arabic interface pack** — 4,810 strings across 73 namespaces,
   registered through the official client locale service (`ctx.locale.addLanguage`
   + `ctx.locale.register`), with an English fallback for anything untranslated.
   No DOM text replacement, no monkey-patching.

@@ -1,10 +1,10 @@
 {
-  "_comment": "What the activity mirror was verified against in the shipped app. The web frontend renames every CSS module class, so these names are the contract between this plugin and DSH: scripts/check-shimmer-pins.mjs reads them out of the assets the frontend serves (dist/assets/index-*.css and index-*.js) inside an installed app.asar and fails, naming the difference, when a build changes them. From 0.2.1-rc.1 the primitives package is compiled into those assets and no longer ships as its own directory, so the module source is an optional probe whose absence is reported, not failed. Run it before a release (see docs/releasing.md) — it is not in CI, which has no DSH install.",
+  "_comment": "What the activity mirror was verified against. The web frontend renames every CSS module class, and the build hash moved sides: through 0.2.2-rc.5 a layer reached the DOM as _sweep_1rdzk_34, and from 0.2.3-alpha.2 it is _5MqLya_sweep, whose stylesheet is installed from the frontend bundle at mount instead of being served as a static .css. A full name therefore changes on every build and is never the contract — the stable layer stem (_sweep, _highlight, _decoration) is. scripts/check-shimmer-pins.mjs reads the assets the frontend serves (dist/assets/index-*.css and index-*.js) inside an installed app.asar, in whichever of the two carries the stylesheet, and fails, naming the difference, when a build stops carrying a stem. From 0.2.1-rc.1 the primitives package is compiled into those assets and no longer ships as its own directory, so the module source is an optional probe whose absence is reported, not failed. Run it before a release (see docs/releasing.md) — it is not in CI, which has no DSH install.",
   "app": {
     "package": "@deepseek-ai/dsh-web-frontend",
-    "version": "0.2.1-rc.2",
-    "verified": "2026-10-17",
-    "archive": "app.asar"
+    "version": "0.2.3-alpha.2",
+    "verified": "2026-11-22",
+    "archive": "published package dist/assets — this release has no desktop build"
   },
   "source": {
     "module": "@deepseek-ai/dsh-client-ui-primitives/lib/TextShimmer.module.css",
@@ -20,14 +20,26 @@
     "css": "index-",
     "js": "index-"
   },
-  "classes": {
-    "sweep": "_sweep_1rdzk_34",
-    "highlight": "_highlight_1rdzk_54",
-    "decoration": "_decoration_1rdzk_25"
+  "stems": {
+    "sweep": "_sweep",
+    "highlight": "_highlight",
+    "decoration": "_decoration"
   },
   "keyframes": {
-    "sweep": "_dsh-row-shimmer-sweep_1rdzk_1",
-    "highlight": "_dsh-row-shimmer-highlight_1rdzk_1"
+    "sweep": "dsh-row-shimmer-sweep",
+    "highlight": "dsh-row-shimmer-highlight"
+  },
+  "observed": {
+    "0.2.1-rc.2": {
+      "sweep": "_sweep_1rdzk_34",
+      "highlight": "_highlight_1rdzk_54",
+      "decoration": "_decoration_1rdzk_25"
+    },
+    "0.2.3-alpha.2": {
+      "sweep": "_5MqLya_sweep",
+      "highlight": "_5MqLya_highlight",
+      "decoration": "_5MqLya_decoration"
+    }
   },
   "mirrored": ["sweep", "highlight"],
   "mirror": {

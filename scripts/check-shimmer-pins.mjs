@@ -1,28 +1,31 @@
 /**
- * check-shimmer-pins.mjs — does the shipped frontend still name the activity layers as pinned?
+ * check-shimmer-pins.mjs — does the shipped frontend still carry the activity layers as pinned?
  *
  * The activity mirror is CSS aimed at another package's DOM, and the frontend build
  * renames every CSS module class: what the source calls `.sweep` reaches the browser
- * as `_sweep_1rdzk_34`. A rename does not break any build — it silently stops the
- * mirror, which is exactly what happened between 0.2.7 and 0.3.0. This reads the
- * hashed names out of the assets the browser actually loads — the stylesheet and
- * script under `@deepseek-ai/dsh-web-frontend/dist/assets/` — and fails, naming the
- * difference, when they move.
+ * as `_sweep_1rdzk_34` through 0.2.2-rc.5, and as `_5MqLya_sweep` from 0.2.3-alpha.2,
+ * where the stylesheet is installed from the frontend bundle at mount instead of
+ * being served as a static `.css`. A full class name is therefore rebuilt on every
+ * build and cannot be pinned; the layer stem (`_sweep`) is the stable contract, and
+ * this check asks whether the served assets still carry it at all. A rename does not
+ * break any build — it silently stops the mirror, which is exactly what happened
+ * between 0.2.7 and 0.3.0. The stylesheet and the script are both read, in either
+ * order: whichever one carries the module CSS is the one that answers.
  *
  * The module source (`dsh-client-ui-primitives/lib/TextShimmer.module.css`) is checked
  * too when the archive still ships it as its own package, which covers the layout
  * through 0.2.0-rc.2. From 0.2.1-rc.1 that package is compiled into the frontend assets
  * and no longer ships as a directory, so its absence is reported and is not a failure
- * by itself: the served assets above are the real claim. Served assets that are
- * missing are always a failure.
+ * by itself: the served assets above are the real claim. An archive with neither asset
+ * is always a failure.
  *
  * It cannot run in CI (no DSH install there), so it is a release step — see
  * docs/releasing.md — while the shapes it protects are asserted in tests/verify-rtl.mjs.
  *
- * Usage: node scripts/check-shimmer-pins.mjs <path-to-app.asar> [--pins other.json]
+ * Usage: node scripts/check-shimmer-pins.mjs <path-to-app.asar | unpacked-package-dir> [--pins other.json]
  */
 
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { asarFiles, readAsarFile } from './lib/asar.mjs'
@@ -51,18 +54,41 @@ const note = (text) => console.log(`note  ${text}`)
    (`animation-delay: 0.3s` → `animation-delay:.3s`); neither is a contract change. */
 const flat = (text) => text.replace(/\s+/g, '').replace(/:\./g, ':0.')
 
-const files = await asarFiles(archive)
+const files = await (async () => {
+  /* An installed app.asar, or an unpacked published package: a release with no
+     desktop build has no archive to check, and the assets it serves are the same
+     files. The directory form prefixes every path with the package name so the
+     `pins.served.dir` suffix (`@scope/name/dist/assets/`) matches in both. */
+  if (!statSync(archive).isDirectory()) return asarFiles(archive)
+  const walk = (dir, prefix = '') =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const rel = prefix ? `${prefix}/${entry.name}` : entry.name
+      return entry.isDirectory() ? walk(join(dir, entry.name), rel) : [rel]
+    })
+  const manifest = join(archive, 'package.json')
+  const root = existsSync(manifest) ? `${JSON.parse(readFileSync(manifest, 'utf8')).name}/` : ''
+  return walk(archive).map((rel) => root + rel)
+})()
+
+const isDirectory = statSync(archive).isDirectory()
+const readServed = async (path) =>
+  isDirectory
+    ? readFileSync(join(archive, path.replace(/^@[^/]+\/[^/]+\//, '')))
+    : readAsarFile(archive, path)
 
 const archiveMeta = async (suffix) => {
   const path = files.find((file) => file.endsWith(suffix))
   if (!path) return null
-  return JSON.parse((await readAsarFile(archive, path)).toString('utf8'))
+  return JSON.parse((await readServed(path)).toString('utf8'))
 }
+
 const appMeta = await archiveMeta(`${pins.app.package}/package.json`)
 const appVersion = appMeta ? appMeta.version : 'an unknown version'
 
 /* 1. the served assets are the source of truth: they are what the browser runs, and
-      they exist in both layouts — module shipped separately or compiled into the frontend. */
+      they exist in both layouts — module shipped separately, or compiled into the
+      frontend. Since 0.2.3-alpha.2 the module CSS travels in the script (installed at
+      mount), so a search reads both assets and accepts either one as the carrier. */
 const servedAsset = (prefix, extension) =>
   files.find((file) =>
     file.includes(pins.served.dir) &&
@@ -73,54 +99,52 @@ const cssAsset = servedAsset(pins.served.css, '.css')
 const jsAsset = servedAsset(pins.served.js, '.js')
 if (!cssAsset) fail('the served stylesheet is present', `no ${pins.served.css}*.css under ${pins.served.dir}`)
 if (!jsAsset) fail('the served script is present', `no ${pins.served.js}*.js under ${pins.served.dir}`)
-const cssText = cssAsset ? (await readAsarFile(archive, cssAsset)).toString('utf8') : ''
-const jsText = jsAsset ? (await readAsarFile(archive, jsAsset)).toString('utf8') : ''
+const cssText = cssAsset ? (await readServed(cssAsset)).toString('utf8') : ''
+const jsText = jsAsset ? (await readServed(jsAsset)).toString('utf8') : ''
+/* The stylesheet half of the checks follows the CSS wherever the build put it. */
+const stylesText = cssText + '\n' + jsText
 
-const namesIn = (text, layer) => {
-  const found = new Set()
-  for (const match of text.matchAll(new RegExp(`_${layer}_[A-Za-z0-9-]+_\\d+`, 'g'))) found.add(match[0])
-  return [...found]
-}
-for (const [layer, pinnedName] of Object.entries(pins.classes)) {
-  const inCss = namesIn(cssText, layer)
-  inCss.includes(pinnedName)
-    ? pass(`the served stylesheet still names the ${layer} layer`, pinnedName)
-    : fail(`the served stylesheet still names the ${layer} layer`, `pinned ${pinnedName} is not there; the stylesheet names ${inCss.join(', ') || 'none'}`)
-  const inJs = namesIn(jsText, layer)
-  inJs.includes(pinnedName)
-    ? pass(`the served script still maps the ${layer} layer`, pinnedName)
-    : fail(`the served script still maps the ${layer} layer`, `pinned ${pinnedName} is not there; the script names ${inJs.join(', ') || 'none'}`)
+for (const [layer, stem] of Object.entries(pins.stems)) {
+  const inCss = cssText.includes(stem)
+  const inJs = jsText.includes(stem)
+  const carriers = [inCss && 'stylesheet', inJs && 'script'].filter(Boolean)
+  carriers.length
+    ? pass(`the shipped assets still carry the ${layer} stem`, `${stem} in the ${carriers.join(' + ')}`)
+    : fail(`the shipped assets still carry the ${layer} stem`, `${stem} is in neither the stylesheet nor the script — a build renamed the layer and the mirror is dead`)
 }
 
 /* The stylesheet holds both the class rules and the keyframes; the script only
-   holds the class map, because the animation names never travel through JS. */
+   holds the class map through 0.2.2-rc.5, and both of them from 0.2.3-alpha.2 on. */
 const declaredKeyframes = new Set()
-for (const match of cssText.matchAll(/@keyframes\s+([A-Za-z0-9_-]+)/g)) declaredKeyframes.add(match[1])
-for (const [layer, pinnedName] of Object.entries(pins.keyframes)) {
-  declaredKeyframes.has(pinnedName)
-    ? pass(`the served stylesheet still declares the ${layer} keyframes`, pinnedName)
-    : fail(`the served stylesheet still declares the ${layer} keyframes`, `pinned ${pinnedName} is not declared; the stylesheet declares ${[...declaredKeyframes].filter((name) => name.includes('row-shimmer')).join(', ') || 'no row-shimmer keyframes'}`)
+for (const text of [cssText, jsText]) {
+  for (const match of text.matchAll(/@keyframes\s+([A-Za-z0-9_-]+)/g)) declaredKeyframes.add(match[1])
+}
+for (const [layer, fragment] of Object.entries(pins.keyframes)) {
+  const declared = [...declaredKeyframes].find((name) => name.includes(fragment))
+  declared
+    ? pass(`the shipped assets still declare the ${layer} keyframes`, declared)
+    : fail(`the shipped assets still declare the ${layer} keyframes`, `no @keyframes carries ${fragment}; the assets declare ${[...declaredKeyframes].filter((name) => name.includes('row-shimmer')).join(', ') || 'no row-shimmer keyframes'}`)
 }
 
 /* 2. the tilt and the timing the mirror compensates for are still the app's. */
-const flatCss = flat(cssText)
+const flatStyles = flat(stylesText)
 const flatPins = {
   mask: flat(pins.source.mask),
   duration: flat(pins.source.duration),
   delay: flat(pins.source.delay)
 }
-flatCss.includes(flatPins.mask)
-  ? pass('the served stylesheet still tilts the mask at the pinned angle', pins.source.mask)
-  : fail('the served stylesheet still tilts the mask at the pinned angle', `${pins.source.mask} is not in the served stylesheet`)
-flatCss.includes(flatPins.duration)
-  ? pass("the served duration is still the app's", pins.source.duration)
-  : fail("the served duration is still the app's", `${pins.source.duration} is not in the served stylesheet`)
-flatCss.includes(flatPins.delay)
-  ? pass("the served delay is still the app's", pins.source.delay)
-  : fail("the served delay is still the app's", `${pins.source.delay} is not in the served stylesheet`)
-flatCss.includes('steps(48')
-  ? pass('the served animation is still stepped', 'steps(48…)')
-  : fail('the served animation is still stepped', 'steps(48 is not in the served stylesheet')
+flatStyles.includes(flatPins.mask)
+  ? pass('the shipped mask still tilts at the pinned angle', pins.source.mask)
+  : fail('the shipped mask still tilts at the pinned angle', `${pins.source.mask} is not in the served assets`)
+flatStyles.includes(flatPins.duration)
+  ? pass("the shipped duration is still the app's", pins.source.duration)
+  : fail("the shipped duration is still the app's", `${pins.source.duration} is not in the served assets`)
+flatStyles.includes(flatPins.delay)
+  ? pass("the shipped delay is still the app's", pins.source.delay)
+  : fail("the shipped delay is still the app's", `${pins.source.delay} is not in the served assets`)
+flatStyles.includes('steps(48')
+  ? pass('the shipped animation is still stepped', 'steps(48…)')
+  : fail('the shipped animation is still stepped', 'steps(48 is not in the served assets')
 
 /* 3. the module source, when the archive still ships it separately (through 0.2.0-rc.2).
       From 0.2.1-rc.1 it is compiled into the frontend assets: say so plainly, and let
@@ -129,7 +153,7 @@ const moduleAsset = files.find((file) => file.endsWith(pins.source.module))
 if (!moduleAsset) {
   note(`${pins.source.module} is not shipped separately — merged into ${pins.app.package} at ${appVersion}; the served assets above are the source of truth`)
 } else {
-  const moduleCss = (await readAsarFile(archive, moduleAsset)).toString('utf8')
+  const moduleCss = (await readServed(moduleAsset)).toString('utf8')
   const flatModule = flat(moduleCss)
   const missing = pins.source.layers.filter((name) => !new RegExp(`\\${name}\\s*\\{`).test(moduleCss))
   missing.length
@@ -144,7 +168,7 @@ if (!moduleAsset) {
     : pass("duration, delay and timing are still the app's", 'the mirror inherits all three')
 }
 
-/* 4. the mirror itself still targets those names, at the mirrored angle. */
+/* 4. the mirror itself still targets those stems, at the mirrored angle. */
 const sourceAngle = Number((pins.source.mask.match(/\((\d+)deg/) || [])[1])
 const mirrorAngle = Number((pins.mirror.mask.match(/\((\d+)deg/) || [])[1])
 if (!sourceAngle || !mirrorAngle) {
@@ -157,16 +181,15 @@ if (!sourceAngle || !mirrorAngle) {
   pass("the mirror angle is the supplement of the app's", `${sourceAngle} + ${mirrorAngle} = 180, and index.js carries it`)
 }
 for (const layer of pins.mirrored) {
-  const className = pins.classes[layer]
-  if (!className) {
-    fail(`the pins name the ${layer} class`, 'no classes entry')
+  const stem = pins.stems[layer]
+  if (!stem) {
+    fail(`the pins name the ${layer} stem`, 'no stems entry')
     continue
   }
-  const stem = `_${className.split('_')[1]}`               // _sweep_1rdzk_34 -> _sweep
-  const selector = `[class*="${stem}_"]`
+  const selector = `[class*="${stem}"]`
   indexSource.includes(selector)
-    ? pass(`index.js matches the ${layer} layer by its hashed stem`, selector)
-    : fail(`index.js matches the ${layer} layer by its hashed stem`, `${selector} is missing: the mirror would be dead in production`)
+    ? pass(`index.js matches the ${layer} layer by its stem`, selector)
+    : fail(`index.js matches the ${layer} layer by its stem`, `${selector} is missing: the mirror would be dead in production`)
 }
 
 if (appMeta) {

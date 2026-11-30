@@ -20,9 +20,9 @@ node scripts/build-client.mjs
 git diff --exit-code lib/client.js
 
 # the activity mirror aims at another package's DOM, and the frontend build
-# renames every class (data/shimmer-pins.json records the names it was verified
-# against) — re-verify against an installed app. This cannot run in CI, which has
-# no DSH install.
+# renames every class (data/shimmer-pins.json records the layer stems it was
+# verified against) — re-verify against an installed app. This cannot run in CI,
+# which has no DSH install.
 node scripts/check-shimmer-pins.mjs "$LOCALAPPDATA/Programs/DeepSeek Harness/resources/app.asar"
 
 # the question card is the one content surface whose chrome exemption and whose
@@ -31,8 +31,14 @@ node scripts/check-shimmer-pins.mjs "$LOCALAPPDATA/Programs/DeepSeek Harness/res
 node scripts/check-card-pins.mjs "$LOCALAPPDATA/Programs/DeepSeek Harness/resources/app.asar"
 ```
 
+Both scripts also accept an **unpacked published package** instead of an archive —
+`node scripts/check-shimmer-pins.mjs node_modules/@deepseek-ai/dsh-web-frontend` —
+which is how a release that ships no desktop build is verified: the alpha lines are
+cut as npm packages only, so the assets are read from the tarball rather than from
+an installed app. Neither script is in CI, which has no DSH install.
+
 When the Desktop app is not yet on the build you are packaging for, the same two
-contracts can be read from a **served instance** instead — both pins are names in
+contracts can be read from a **served instance** instead — both pins are stems in
 the app's own assets, and `dsh web` serves exactly those files:
 
 ```bash

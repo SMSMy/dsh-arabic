@@ -291,13 +291,13 @@ for (const [version, range, expected, why, judges = 'both'] of SELF_TESTS) {
 
 /* The 0.4.5 policy: newer is warned about, never refused; only below the floor
  * is a failure. */
+/* The recorded runtimes are fixtures too, generated from the record: adding one
+   must not leave a stale expectation behind, which is exactly what a hard-coded
+   "the newest recorded runtime" case does the moment the list grows. */
 const POLICY_TESTS = [
   ['0.1.9', 'fail', 'below the 0.2.0-0 floor'],
-  ['0.2.0-rc.2', 'pass', 'recorded'],
-  ['0.2.1-alpha.2', 'pass', 'recorded'],
-  ['0.2.1-alpha.5', 'pass', 'recorded'],
-  ['0.2.1-rc.1', 'pass', 'the newest recorded runtime'],
-  ['0.2.1', 'warn', 'the stable of the tested line is newer than its rc'],
+  ...TESTED.map((version) => [version, 'pass', 'recorded']),
+  ['0.2.2', 'pass', 'the stable of a recorded release-candidate line'],
   ['1.0.0', 'warn', 'a future major: accepted, not exercised'],
   ['2.5.0', 'warn', 'a far-future major: accepted by design'],
   ['0.3.0-beta.2', 'warn', 'a new-line prerelease: accepted, npm note only']

@@ -80,7 +80,6 @@
   "voice-input#unnamedMicrophone": "ميكروفون {number}",
   "voice-input#unnamedSelectedMicrophone": "ميكروفون",
   "subagent#mode.external": "مهمة خارجية",
-  "subagent#catalog.migrationRequired": "يلزم الترحيل",
   "trajectory#details.lastAttemptError": "خطأ المحاولة الأخيرة",
   "workspace#toast.forkRequiresOpen": "افتح الجلسة الأصلية لإكمال الترحيل قبل إنشاء فرع.",
   "workspace#toast.openForkSource": "فتح الجلسة الأصلية"
