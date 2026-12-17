@@ -4,6 +4,8 @@
     "chat#chat.deepDivingFor": "whole value wrapped in LRI/PDI by the visual decision in docs/status-bidi.html (row C), confirmed in docs/status-final.html"
   },
   "mixedScript": {
-    "sidebarTerminal#shellLoading": "waived: the shell menu of the terminal guide is chrome (LTR by policy), and in an LTR block the ellipsis already sits after the phrase — measured, not assumed"
+    "sidebarTerminal#shellLoading": "waived: the shell menu of the terminal guide is chrome (LTR by policy), and in an LTR block the ellipsis already sits after the phrase — measured, not assumed",
+    "deepseekChatImport#dialog.waitingExport": "waived: a dialog status line of the DeepSeek import flow — chrome, LTR by policy; `DeepSeek` is the only Latin and the ellipsis follows the Arabic phrase, so no isolation",
+    "imConnector#requesting": "waived: the IM connector panel's status label — chrome, LTR by policy; `QR` is the only Latin and the ellipsis follows the Arabic phrase, so no isolation"
   }
 }

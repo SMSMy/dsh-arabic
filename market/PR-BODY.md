@@ -29,7 +29,7 @@ shas — readable while it flips the prose.
     order, while a control never does — the card's number badge and buttons keep the
     sides the design gave them;
   - a `dir` set by the app or the author is **never** overridden.
-- **A full Arabic interface pack** — 4,810 strings across 73 namespaces,
+- **A full Arabic interface pack** — 5,841 strings across 82 namespaces,
   registered through the official client locale service (`ctx.locale.addLanguage`
   + `ctx.locale.register`), with an English fallback for anything untranslated.
   No DOM text replacement, no monkey-patching.
@@ -81,7 +81,7 @@ The bright band is mirrored.
   app's own font choice, so a family the user picks wins and the shipped cut still
   answers for every glyph it cannot draw — and the `/dsh-arabic/fonts`
   handler serves exactly the declared files: bytes identical, traversal a 404.
-- **32** locale checks — catalog completeness against the official key set,
+- **33** locale checks — catalog completeness against the official key set,
   placeholder integrity, artifact contract, language registration, settings row,
   and the locale gate the browser half writes for the activity mirror.
 - CI runs those four suites plus the catalog, documentation-count, bidi-family, bench, browser and coverage gates on Node 20, 22 and 24; the published tarball was re-downloaded, compared with the build, and re-tested.

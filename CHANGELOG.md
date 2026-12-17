@@ -3,6 +3,46 @@
 Every release below is published to npm through trusted publishing (OIDC) with a
 provenance attestation, and every one carries the suite results it was cut from.
 
+## 0.4.8 — 2026-12-17
+
+The pack follows DSH 0.3.0: **82 namespaces / 5,841 strings at 100%**, and the
+settings row survives the primitives package moving its components under the
+`./client` subpath.
+
+- **the 0.3.0-rc.4 catalog is translated end to end.** The official key set grew from
+  73 namespaces / 4,810 keys to 82 / 5,841: 1,181 new strings were translated and
+  150 strings the source dropped were retired. Eleven namespaces are new — the
+  largest being `cuaActions` (155), `imConnector` (135), `connectors` (131),
+  `sidebarSourcePreview` (82), `slotInspector` (43), `sidechat` (42) and
+  `desktopOffice` (35) — and `forgePanel` gains another 123 strings.
+- **25 strings the source reworded were re-read** (one more was a casing change
+  only): "Import into" is no longer "Workspace", "Advanced settings" replaced
+  "Customized settings", "Nightly" became its own channel beside "Development",
+  `xhigh` joined the reasoning levels, and the `forgePanel` links now say
+  `{forge}` instead of "browser".
+- **the settings row follows the primitives package to `./client`.** From 0.3.0-rc.1
+  the package root of `@deepseek-ai/dsh-client-ui-primitives` is the host entry
+  (`lib/index.js`, an empty `apply`) and no longer carries `Switch`; other plugins now
+  require `@deepseek-ai/dsh-client-ui-primitives/client`. The client tries the new
+  subpath first, falls back to the package root for older builds, and only accepts a
+  module that actually exports `Switch`. Without this the row would have vanished
+  silently while the language pack kept working. A test pins both layouts.
+- **the shimmer module moved with its package.** From 0.3.0-rc.1 the CSS-module
+  layer (`_0KdI3W_sweep`) travels in the primitives client bundle instead of the
+  web-frontend assets; `check-shimmer-pins.mjs` reads both carriers and the
+  primitives module source at its new path, and passes 15/15 on the installed
+  `0.3.0-rc.4` archive.
+- **the runtime record gains 0.3.0-rc.4** and the card pins record it too; the peer
+  gate's future-prerelease fixture is derived from the newest recorded runtime.
+- Two mixed-script status strings were recorded in `data/bidi-decisions.json` with
+  their reason; 192 `{count}` values are pinned.
+
+Cut from: 82 namespaces / 5,841 strings at 100% · direction 67 · locale 33 ·
+golden 45 · fonts 28 · 192 `{count}` values pinned · consistency lint 0 findings ·
+bench 1034 style reads (baseline 1034) · browser 10/10 · docs 0 mismatches ·
+shimmer 15/15 and card 9/9 on the installed 0.3.0-rc.4 · verify-fixes 14/14 ·
+peer pass.
+
 ## 0.4.7 — 2026-11-22
 
 The pack now speaks for the whole interface: **73 namespaces / 4,810 strings,

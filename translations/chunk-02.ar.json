@@ -196,5 +196,5 @@
   "conversation#tool.preparing.content": "{kilobytes}KB",
   "conversation#tool.title.bash": "Bash",
   "conversation#tool.title.closeTerminal": "إغلاق الطرفية",
-  "conversation#tool.title.code": "كود"
+  "conversation#tool.title.code": "الكود المصدري"
 }

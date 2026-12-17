@@ -78,6 +78,8 @@ const fakeReact = {
 const fakeSwitch = (props) => ({ type: 'Switch', props: props || {} })
 const externals = {
   react: fakeReact,
+  // 0.3.0-rc.1+: the package root is the host entry, the components live under ./client
+  '@deepseek-ai/dsh-client-ui-primitives/client': { Switch: fakeSwitch },
   '@deepseek-ai/dsh-client-ui-primitives': { Switch: fakeSwitch }
 }
 
@@ -165,7 +167,7 @@ if (plugin) {
   check('registers exactly one General row', rows.length === 1)
   check('row id is stable', rows[0] && rows[0].options.id === 'dsh-arabic', rows[0] && rows[0].options.id)
   check('row targets the general item slot', rows[0] && rows[0].options.name === 'settings.general.item')
-  check('external require only happens for the row', requiredAtLoad.includes('react') && requiredAtLoad.includes('@deepseek-ai/dsh-client-ui-primitives'), requiredAtLoad.join(', '))
+  check('external require only happens for the row', requiredAtLoad.includes('react') && requiredAtLoad.includes('@deepseek-ai/dsh-client-ui-primitives/client'), requiredAtLoad.join(', '))
 
   if (rows[0]) {
     // The row's control talks to the page-level layer through window.__dshArabic.
@@ -187,7 +189,25 @@ if (plugin) {
       check('toggling drives the page layer', toggled === false, String(toggled))
     } else {
       check('toggling drives the page layer', false, 'no onChange')
-    }
+  }
+}
+
+  // 3b-bis. older builds expose the primitives at the package root only (0.2.x);
+  // the row must fall back to that path when the ./client subpath is absent.
+  {
+    const saved = externals['@deepseek-ai/dsh-client-ui-primitives/client']
+    delete externals['@deepseek-ai/dsh-client-ui-primitives/client']
+    let fallbackRows = 0
+    if (typeof plugin.apply === 'function') plugin.apply({
+      effect: (fn) => fn(),
+      locale: localeFace,
+      slots: {
+        inject: (name, factory) => factory(),
+        register: (options, Component) => { fallbackRows++; return () => {} }
+      }
+    })
+    check('the row falls back to the primitives package root on older builds', fallbackRows === 1, `rows: ${fallbackRows}`)
+    externals['@deepseek-ai/dsh-client-ui-primitives/client'] = saved
   }
 
   // 3c. the locale gate: written for Arabic, removed otherwise, cleaned up on unload.
@@ -213,4 +233,3 @@ for (const r of results) {
 }
 console.log(`\n${results.length - failed}/${results.length} locale checks passed`)
 process.exit(failed === 0 ? 0 : 1)
-

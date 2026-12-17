@@ -156,20 +156,32 @@ window.__ModuleLoader__.load({
      * must cost this row and nothing else. The failure is reported once, with
      * the loader's own message, and the locale registration in apply never runs
      * through this function.
+     *
+     * From 0.3.0-rc.1 the primitives package is its own plugin package again and
+     * its component exports live under the \`./client\` subpath; the package root
+     * is the host entry (\`lib/index.js\`) and carries no Switch. Older builds
+     * expose the components at the package root. Try the subpath first, fall back
+     * to the root, and keep only a loaded module that actually has a Switch.
      */
     function registerSettingsRow(ctx) {
       if (!ctx || !ctx.slots || typeof ctx.slots.inject !== 'function') return false;
-      var React, primitives;
+      var React, primitives, lastErr = null;
       try {
         React = require('react');
-        primitives = require('@deepseek-ai/dsh-client-ui-primitives');
       } catch (err) {
         console.warn('dsh-arabic: settings row skipped — a host module is missing: ' + (err && err.message ? err.message : err));
         return false;
       }
+      var moduleIds = ['@deepseek-ai/dsh-client-ui-primitives/client', '@deepseek-ai/dsh-client-ui-primitives'];
+      for (var i = 0; i < moduleIds.length && !(primitives && primitives.Switch); i++) {
+        try {
+          var loaded = require(moduleIds[i]);
+          if (loaded && loaded.Switch) primitives = loaded;
+        } catch (err) { lastErr = err; }
+      }
       var Switch = primitives && primitives.Switch;
       if (!React || typeof React.createElement !== 'function' || !Switch) {
-        console.warn('dsh-arabic: settings row skipped — react or the Switch primitive is unusable');
+        console.warn('dsh-arabic: settings row skipped — react or the Switch primitive is unusable' + (lastErr && lastErr.message ? ': ' + lastErr.message : ''));
         return false;
       }
 

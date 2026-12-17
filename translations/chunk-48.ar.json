@@ -1,0 +1,15 @@
+{
+  "trajectory#record.effectivePromptNote": "التعليمات السارية عند هذه النقطة، مجمَّعة في موجّه واحد. يتسلّمها الموديل في رسالة نظام أولية تتبعها تحديثات تدريجية.",
+  "trajectory#record.systemSection.added": "أُضيف",
+  "trajectory#record.systemSection.cleared": "أُفرِغ",
+  "trajectory#record.systemSection.removed": "أُزيل",
+  "trajectory#record.systemSection.reordered": "أُعيد ترتيبه",
+  "trajectory#record.systemSection.unchanged": "دون تغيير",
+  "trajectory#record.systemSection.updated": "حُدِّث",
+  "trajectory#record.systemUpdateReset": "يستبدل جميع التعليمات السابقة",
+  "trajectory#record.systemUpdates": "تحديثات رسائل النظام",
+  "trajectory#record.toolOrderChanged": "تغيّر ترتيب الأدوات فقط.",
+  "trajectory#record.toolsAdded": "الأدوات المضافة",
+  "trajectory#record.toolsRemoved": "الأدوات المزالة",
+  "trajectory#tab.update": "تحديث"
+}

@@ -5,12 +5,15 @@
  * renames every CSS module class: what the source calls `.sweep` reaches the browser
  * as `_sweep_1rdzk_34` through 0.2.2-rc.5, and as `_5MqLya_sweep` from 0.2.3-alpha.2,
  * where the stylesheet is installed from the frontend bundle at mount instead of
- * being served as a static `.css`. A full class name is therefore rebuilt on every
- * build and cannot be pinned; the layer stem (`_sweep`) is the stable contract, and
- * this check asks whether the served assets still carry it at all. A rename does not
- * break any build — it silently stops the mirror, which is exactly what happened
- * between 0.2.7 and 0.3.0. The stylesheet and the script are both read, in either
- * order: whichever one carries the module CSS is the one that answers.
+ * being served as a static `.css`. From 0.3.0-rc.1 the primitives package is its own
+ * plugin package again and the module CSS travels in
+ * `@deepseek-ai/dsh-client-ui-primitives/lib/client.js`, installed at mount by the
+ * module system. A full class name is therefore rebuilt on every build and cannot be
+ * pinned; the layer stem (`_sweep`) is the stable contract, and this check asks
+ * whether the shipped assets still carry it at all. A rename does not break any
+ * build — it silently stops the mirror, which is exactly what happened between
+ * 0.2.7 and 0.3.0. The stylesheet, the script and the primitives client bundle are
+ * all read: whichever one carries the module CSS is the one that answers.
  *
  * The module source (`dsh-client-ui-primitives/lib/TextShimmer.module.css`) is checked
  * too when the archive still ships it as its own package, which covers the layout
@@ -101,13 +104,25 @@ if (!cssAsset) fail('the served stylesheet is present', `no ${pins.served.css}*.
 if (!jsAsset) fail('the served script is present', `no ${pins.served.js}*.js under ${pins.served.dir}`)
 const cssText = cssAsset ? (await readServed(cssAsset)).toString('utf8') : ''
 const jsText = jsAsset ? (await readServed(jsAsset)).toString('utf8') : ''
+/* From 0.3.0-rc.1 the primitives package is its own plugin package again and the
+   TextShimmer module CSS travels in its client bundle, installed at mount. Gather
+   those files too: whatever layout the archive has, the module CSS is in one of them. */
+const moduleAssetPaths = files.filter((file) => {
+  if (!file.includes('@deepseek-ai/dsh-client-ui-primitives/lib/') || !file.endsWith('.js') || file.endsWith('.map')) return false
+  const base = file.split('/').pop()
+  return base === 'client.js' || base.startsWith('client.')
+})
+let moduleText = ''
+for (const file of moduleAssetPaths) moduleText += '\n' + (await readServed(file)).toString('utf8')
+if (moduleAssetPaths.length) note(`the primitives client bundle carries the module CSS too (${moduleAssetPaths.length} file(s))`)
 /* The stylesheet half of the checks follows the CSS wherever the build put it. */
-const stylesText = cssText + '\n' + jsText
+const stylesText = cssText + '\n' + jsText + '\n' + moduleText
 
 for (const [layer, stem] of Object.entries(pins.stems)) {
   const inCss = cssText.includes(stem)
   const inJs = jsText.includes(stem)
-  const carriers = [inCss && 'stylesheet', inJs && 'script'].filter(Boolean)
+  const inModule = moduleText.includes(stem)
+  const carriers = [inCss && 'stylesheet', inJs && 'script', inModule && 'primitives bundle'].filter(Boolean)
   carriers.length
     ? pass(`the shipped assets still carry the ${layer} stem`, `${stem} in the ${carriers.join(' + ')}`)
     : fail(`the shipped assets still carry the ${layer} stem`, `${stem} is in neither the stylesheet nor the script — a build renamed the layer and the mirror is dead`)
@@ -116,7 +131,7 @@ for (const [layer, stem] of Object.entries(pins.stems)) {
 /* The stylesheet holds both the class rules and the keyframes; the script only
    holds the class map through 0.2.2-rc.5, and both of them from 0.2.3-alpha.2 on. */
 const declaredKeyframes = new Set()
-for (const text of [cssText, jsText]) {
+for (const text of [cssText, jsText, moduleText]) {
   for (const match of text.matchAll(/@keyframes\s+([A-Za-z0-9_-]+)/g)) declaredKeyframes.add(match[1])
 }
 for (const [layer, fragment] of Object.entries(pins.keyframes)) {
@@ -149,7 +164,8 @@ flatStyles.includes('steps(48')
 /* 3. the module source, when the archive still ships it separately (through 0.2.0-rc.2).
       From 0.2.1-rc.1 it is compiled into the frontend assets: say so plainly, and let
       the served checks above carry the verification instead of failing the assumption. */
-const moduleAsset = files.find((file) => file.endsWith(pins.source.module))
+const moduleAsset = files.find((file) =>
+  file.endsWith(pins.source.module) || (pins.source.moduleAlt && file.endsWith(pins.source.moduleAlt)))
 if (!moduleAsset) {
   note(`${pins.source.module} is not shipped separately — merged into ${pins.app.package} at ${appVersion}; the served assets above are the source of truth`)
 } else {

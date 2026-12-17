@@ -145,7 +145,7 @@ Registered through the official locale service (`ctx.locale.addLanguage` +
 `ctx.locale.register`), which is the mechanism the app itself uses — no DOM
 string replacement, no monkey-patching:
 
-- **73 namespaces / 4,810 keys** taken from the official DSH source
+- **82 namespaces / 5,841 keys** taken from the official DSH source
 - keys we do not translate fall back to English automatically (`fallback: 'en'`)
 - pick **العربية** in *Settings → General → Language*
 
@@ -282,7 +282,7 @@ a future slot change can never take the language pack down with it.
 ## Development
 
 ```bash
-npm test                     # direction (67) + locale (32) + golden matrix (45) + fonts (28)
+npm test                     # direction (67) + locale (33) + golden matrix (45) + fonts (28)
 npm run check                # completeness + consistency lint + golden matrix
 npm run build                # regenerate lib/client.js
 npm run status               # coverage against the recorded upstream revision

@@ -160,7 +160,7 @@
   "deliverables#review.wrap": "تشغيل التفاف الأسطر",
   "deliverables#review.wrapAria": "التفاف الأسطر",
   "deliverables#row.error": "فشل التسليم",
-  "deliverables#row.inspect": "فحص الاستدعاء",
+  "deliverables#row.inspect": "فحص",
   "deliverables#row.ok": "تم التسليم",
   "deliverables#row.preparing": "جارٍ تحضير المخرجات",
   "deliverables#row.running": "جارٍ التسليم",

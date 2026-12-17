@@ -1,0 +1,8 @@
+{
+  "sidebarTerminal#handBack.action": "إعادة الطرفية إلى الوكيل",
+  "sidebarTerminal#handBack.cancel": "إلغاء",
+  "sidebarTerminal#handBack.close": "إغلاق",
+  "sidebarTerminal#handBack.confirmBody": "قد تكون إحدى البرامج قيد التشغيل في هذه الطرفية. بعد إعادتها إلى الوكيل، ينتقل إدخال الوكيل مباشرةً إلى ذلك البرنامج.",
+  "sidebarTerminal#handBack.confirmTitle": "هل تريد إعادة هذه الطرفية إلى الوكيل؟",
+  "sidebarTerminal#handBack.hint": "يستطيع الوكيل الكتابة في هذه الطرفية مجددًا؛ والكتابة هنا تتولّى التحكم مرة أخرى."
+}

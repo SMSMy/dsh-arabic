@@ -1,14 +1,15 @@
 {
-  "_comment": "What the activity mirror was verified against. The web frontend renames every CSS module class, and the build hash moved sides: through 0.2.2-rc.5 a layer reached the DOM as _sweep_1rdzk_34, and from 0.2.3-alpha.2 it is _5MqLya_sweep, whose stylesheet is installed from the frontend bundle at mount instead of being served as a static .css. A full name therefore changes on every build and is never the contract — the stable layer stem (_sweep, _highlight, _decoration) is. scripts/check-shimmer-pins.mjs reads the assets the frontend serves (dist/assets/index-*.css and index-*.js) inside an installed app.asar, in whichever of the two carries the stylesheet, and fails, naming the difference, when a build stops carrying a stem. From 0.2.1-rc.1 the primitives package is compiled into those assets and no longer ships as its own directory, so the module source is an optional probe whose absence is reported, not failed. Run it before a release (see docs/releasing.md) — it is not in CI, which has no DSH install.",
+  "_comment": "What the activity mirror was verified against. The web frontend renames every CSS module class, and the build hash moved sides: through 0.2.2-rc.5 a layer reached the DOM as _sweep_1rdzk_34, and from 0.2.3-alpha.2 it is _5MqLya_sweep. Through 0.2.3 the stylesheet is installed from the web-frontend bundle at mount; from 0.3.0-rc.1 the primitives package is its own plugin package again and the module CSS travels in @deepseek-ai/dsh-client-ui-primitives/lib/client.js (installed at mount by the module system), where the layer is _0KdI3W_sweep. A full name therefore changes on every build and is never the contract — the stable layer stem (_sweep, _highlight, _decoration) is. scripts/check-shimmer-pins.mjs reads the web-frontend dist assets (index-*.css and index-*.js) and the primitives client bundle inside an installed app.asar, whichever carries the module CSS, and fails, naming the difference, when a build stops carrying a stem. Run it before a release (see docs/releasing.md) — it is not in CI, which has no DSH install.",
   "app": {
     "package": "@deepseek-ai/dsh-web-frontend",
-    "version": "0.2.3-alpha.2",
-    "verified": "2026-11-22",
-    "archive": "published package dist/assets — this release has no desktop build"
+    "version": "0.3.0-rc.4",
+    "verified": "2026-12-17",
+    "archive": "app.asar"
   },
   "source": {
     "module": "@deepseek-ai/dsh-client-ui-primitives/lib/TextShimmer.module.css",
-    "note": "Optional probe: verified when an archive still ships the package separately (through 0.2.0-rc.2). 0.2.1-rc.1 merges TextShimmer into @deepseek-ai/dsh-web-frontend dist/assets, where the served-name checks are authoritative.",
+    "moduleAlt": "@deepseek-ai/dsh-client-ui-primitives/src/client/TextShimmer.module.css",
+    "note": "Optional probe: the module source is checked when the archive ships it separately, under either the pre-0.2.1 path (lib/) or the 0.3.0-rc.1+ path (src/client/). The primitives client bundle and the web-frontend assets are the served-name authority.",
     "layers": [".decoration", ".sweep", ".highlight"],
     "mask": "linear-gradient(105deg",
     "duration": "animation-duration: 1.5s",
@@ -39,6 +40,11 @@
       "sweep": "_5MqLya_sweep",
       "highlight": "_5MqLya_highlight",
       "decoration": "_5MqLya_decoration"
+    },
+    "0.3.0-rc.4": {
+      "sweep": "_0KdI3W_sweep",
+      "highlight": "_0KdI3W_highlight",
+      "decoration": "_0KdI3W_decoration"
     }
   },
   "mirrored": ["sweep", "highlight"],

@@ -193,7 +193,7 @@
   "settings.models#customRouteInvalid": "ابدأ بحرف صغير؛ ثم أحرف صغيرة وأرقام وشرطات.",
   "settings.models#customRouteTaken": "يستخدم مزوّد هذا المعرّف بالفعل.",
   "settings.models#customTag": "مخصص",
-  "settings.models#customized": "إعدادات مخصصة",
+  "settings.models#customized": "إعدادات متقدمة",
   "settings.models#deepSeekAccount": "حساب DeepSeek",
   "settings.models#deepSeekBaseUrl": "https://api.deepseek.com/anthropic",
   "settings.models#deepSeekEndpointHint": "استخدم نقطة نهاية API متوافقة مع Anthropic Messages.",

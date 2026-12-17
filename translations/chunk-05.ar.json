@@ -92,7 +92,7 @@
   "pluginManager#installCancelledShort": "أُلغي",
   "pluginManager#installCancelling": "جارٍ إيقاف التثبيت…",
   "pluginManager#installChangeRegistry": "تغيير سجل الحزم",
-  "pluginManager#installChecking": "جارٍ التحقق…",
+  "pluginManager#installChecking": "جارٍ الفحص…",
   "pluginManager#installClose": "تم",
   "pluginManager#installCloseCancels": "إلغاء التثبيت والإغلاق",
   "pluginManager#installDescription": "أدخل اسم حزمة البلاقن أو عنوان مستودع GitHub أو مسار دليل محلي.",
