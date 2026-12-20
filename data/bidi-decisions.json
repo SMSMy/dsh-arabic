@@ -6,6 +6,12 @@
   "mixedScript": {
     "sidebarTerminal#shellLoading": "waived: the shell menu of the terminal guide is chrome (LTR by policy), and in an LTR block the ellipsis already sits after the phrase — measured, not assumed",
     "deepseekChatImport#dialog.waitingExport": "waived: a dialog status line of the DeepSeek import flow — chrome, LTR by policy; `DeepSeek` is the only Latin and the ellipsis follows the Arabic phrase, so no isolation",
-    "imConnector#requesting": "waived: the IM connector panel's status label — chrome, LTR by policy; `QR` is the only Latin and the ellipsis follows the Arabic phrase, so no isolation"
+    "imConnector#requesting": "waived: the IM connector panel's status label — chrome, LTR by policy; `QR` is the only Latin and the ellipsis follows the Arabic phrase, so no isolation",
+    "forgePanel#commits.loading": "waived: a forgePanel loading line — chrome, LTR by policy; `Commits` is the only Latin and the ellipsis follows it, so no isolation",
+    "forgePanel#diff.base.loading": "waived: a branch selector loading line — chrome, LTR by policy; `Branches` is the only Latin and the ellipsis follows it, so no isolation",
+    "forgePanel#thread.originalLoading": "waived: a forgePanel file loading line — chrome, LTR by policy; `Commit` is the only Latin and the ellipsis follows it, so no isolation",
+    "forgePanel#worktree.name.add": "waived: a worktree name-field label — chrome, LTR by policy; `Branch` is the only Latin and the ellipsis follows it, so no isolation",
+    "pluginManager#installingTitle": "waived: a pluginManager installing status — chrome, LTR by policy; `Plugin` is the only Latin and the ellipsis follows it, so no isolation",
+    "pluginManager#loading": "waived: a pluginManager loading status — chrome, LTR by policy; `Plugins` is the only Latin and the ellipsis follows it, so no isolation"
   }
 }

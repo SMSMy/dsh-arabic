@@ -3,6 +3,63 @@
 Every release below is published to npm through trusted publishing (OIDC) with a
 provenance attestation, and every one carries the suite results it was cut from.
 
+## 0.4.10 — 2026-12-20
+
+A full quality pass over the Arabic pack from the owner's review and the unified
+style guide: **82 namespaces / 5,882 strings at 100%**, re-read and corrected in
+place in the translation chunks rather than by blind replacement.
+
+- **Terminology now follows the unified glossary.** `Plugin` / `Plugins` replace
+  the colloquial «بلاقن», «نموذج / نماذج» replace «موديل», `Token / Tokens`
+  replace «توكن», and `Cache / Cache Hit / Cache Miss` replace «كاش» and the
+  temporary-memory calques. Enable/Disable are separated as تفعيل/تعطيل from
+  Run/Stop as تشغيل/إيقاف across settings, recommendations and sandbox controls.
+- **Git and developer terms stay English inside sound Arabic prose:** Commit(s),
+  Uncommitted, Branch(es), Base branch, Worktree(s), Rebase, Squash, Merge commit,
+  Stage/Unstage/Staged/Unstaged, Index, HEAD, Checkout, Force Push, Remote, Fork
+  point, Untracked, Diff, PR/MR, Thread(s), Issues, Lockfile, Snapshot, code host
+  (مستضيف الكود), plus Proxy, Relay, Slots, Factory, Compiler, Callback,
+  Serialize, Methods, Decoding, Wildcards, Bundle and LiveShare.
+- **Arabic terminology unified:** المحادثة، مهام الأتمتة، الاعتماديات، المخرجات،
+  التنصيب/بيئة التشغيل، التفاف الأسطر، تلوين الصياغة، عمق التداخل (Recursion)،
+  تفريغ الكلام، متوقَّف الدعم (Deprecated)، إصدار تمهيدي (Prerelease)، أحدث إصدار،
+  معدّل التدفق (Throughput)، تعريف بطاقة الرسوميات (Graphics Driver)، المجلد
+  المحتوي، تبويب، حرف، تمييز كمقروء/كمُعايَن، عنصر، توجيه فوري (Steer)، الجولة
+  (Turn)، ومضغوط/موجز (Compacted/Compact).
+- **Semantic and grammar corrections**, including the onboarding purpose sentence,
+  voice-input transcription wording, session-inspector filter help, shortcuts
+  modifiers, Resize event details, Serialize wording, `DEEPSEEK_BASE_URL` hint,
+  DeepSeek model labels, shared `currentMatch` and preview settings, plus
+  agreement fixes for subagents, agent-team, sessions and deployment messages.
+- **Counted nouns:** all 32 `.one` keys now use an explicit singular (e.g. جلسة
+  واحدة / سطرًا واحدًا) with `{count}`/`{n}` kept as a parenthetical where the
+  placeholder must survive; `.other` and every `{count}` label use either
+  «{count} من [الجمع المعرّف]» or «[المعدود] ({count})». All 192 `{count}` values
+  are pinned; the 17 `.one` keys with « من » are gone.
+- **Bureaucratic Arabic removed:** 113 values rewritten away from تم/تمت/يتم +
+  verbal noun, يقوم بـ, بواسطة, الخاص بـ, بشكل + adjective, يرجى and حاول مرة
+  أخرى (while keeping the 13 «تم» labels that mean Done). Buttons, menus and
+  toolbars use the verbal noun (نسخ، فتح، حفظ، السماح، الرفض، طيّ، توسيع، أرشفة).
+- **Typography and persistence:** Arabic guillemets «…», ellipsis …, Arabic comma
+  separators including `featureSeparator` (`، `), tanween before alif (أولًا),
+  spaces after لـ/بـ/كـ before English or placeholders, and one set of time units
+  (`{seconds} ث`, `{minutes}د {seconds}ث`, `~{years} سنة`, `ms`).
+- **Sync:** the nine preview namespaces (82 keys each, 738 values) are identical
+  byte-for-byte, as are `common` and `settings.locale` (42 keys each, 84 values);
+  identical English strings carry one Arabic rendering (0 lint conflicts).
+- **Durable QA Gate:** new `scripts/qa-gate.mjs` wired as `npm run qa-gate` and
+  into `npm run check`; it enforces the banned-term lists, typography, separator
+  punctuation, `.one` singular rule, `{placeholder}` parity and namespace sync.
+  `data/glossary.yml` and `data/term-map.json` were rewritten/expanded to match
+  the style guide, and README/CONTRIBUTING/AGENTS were brought to the same policy.
+- **Terminal key follow-up:** `pluginManager#reasonUnaddressable` now reads
+  «يتعذّر تمييز هذا العنصر بعينه في ملف تعديلات الإعدادات (Profile patch).»
+
+Cut from: 82 namespaces / 5,882 strings at 100% · direction 67/67 · locale 33/33 ·
+golden 45/45 · fonts 28/28 · 192 `{count}` values pinned · consistency lint 0 ·
+QA Gate PASS (0 findings) · docs 0 mismatches · live-status 159/1/9 on record ·
+bench 1034 style reads (baseline 1034) · browser 10/10 · peer OK (DSH 0.3.0-rc.4).
+
 ## 0.4.9 — 2026-12-20
 
 The upstream sync is healthy again, and its first catch is translated: **82 namespaces /

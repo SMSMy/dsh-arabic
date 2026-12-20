@@ -35,11 +35,22 @@ Rules a translation must respect (they are enforced by `npm test`):
   `VS Code`), and slash-command words stay verbatim (`/goal`, `/plan`, `/compact`)
 - short labels: prefer 1-3 words where the English has 1-3 words
 
-Terminology is fixed by the glossary in the translation brief: **الجلسة**,
-**مساحة العمل**, **وكيل / وكيل فرعي**, **أداة**, **مهارة**, **بلاقن / حزمة**,
-**مزوّد**, **موديل**, **الاستدلال**, **توكن**, **السياق**, **دورة**, **هدف**,
-**خطة**, **صلاحية**, **موافقة**, **اعتماد**, **البيئة المعزولة**, **الطرفية**,
-**مهمة**, **مرفق**, **أضف/احفظ/احذف** for actions.
+Terminology is fixed by [data/glossary.yml](data/glossary.yml) and the unified
+style guide. In short: no colloquial transliterations — use **Plugin / Plugins**,
+**نموذج / نماذج**, **Token / Tokens**, **Cache**, and keep Git/developer terms in
+English (`Commit`, `Branch`, `Worktree`, `Rebase`, `Squash`, `Staged`, `Thread`,
+`Issues`, `Proxy`, `Relay`, `Slot`, `Factory`, …). Unify the Arabic terms:
+**الجلسة**, **المحادثة**, **مساحة العمل**, **الوكيل / الوكيل الفرعي / الوكلاء الفرعيون**,
+**أداة**, **مهارة**, **مزوّد**, **الاستدلال**, **السياق**, **الجولة**, **هدف**, **خطة**,
+**صلاحية**, **موافقة**, **اعتماد**, **البيئة المعزولة**, **الطرفية**, **مهمة أتمتة /
+مهام الأتمتة**, **الاعتماديات**, **المخرجات**, **تفعيل/تعطيل** for Enable/Disable
+versus **تشغيل/إيقاف** for Run/Stop, and **أعد المحاولة** for retry messages.
+Buttons, menus and toolbar items use the verbal noun (**حفظ، إلغاء، نسخ، السماح،
+الرفض، طيّ، توسيع، أرشفة**). Follow the typography rules: `«...»`, `…`, `، `,
+`أولًا`, one space after `لـ`/`بـ` before English or placeholders, and unified
+units (`{seconds} ث`, `{minutes}د {seconds}ث`, `~{years} سنة`, `ms`). Every
+`.one` key uses an explicit singular, and `.other`/`{count}` phrases must not
+break for any number.
 
 ## Upstream changed and added new strings
 

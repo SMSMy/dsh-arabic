@@ -23,7 +23,7 @@
   "deepseekChatImport#error.request-failed": "فشل طلب الاستيراد: {message}",
   "deepseekChatImport#error.signed-out": "انتهت صلاحية تسجيل دخولك إلى DeepSeek. سجّل الدخول مجددًا.",
   "deepseekChatImport#error.staging-failed": "تعذّر حفظ التصدير على القرص. تحقّق من المساحة الحرة وأعد المحاولة.",
-  "deepseekChatImport#result.reusedExport": "أُنشئ هذا التصدير في {time}. ولا تشمل المحادثات اللاحقة.",
+  "deepseekChatImport#result.reusedExport": "أُنشئ هذا التصدير في {time}. ولا يشمل المحادثات اللاحقة.",
   "deepseekChatImport#settings.action": "استيراد",
   "deepseekChatImport#settings.description": "استورد محادثاتك من حسابك في DeepSeek أو من ملف ZIP المصدَّر من موقع DeepSeek، وواصلها في DeepSeek Harness.",
   "deepseekChatImport#settings.title": "استيراد محادثات DeepSeek"

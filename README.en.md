@@ -328,10 +328,13 @@ this layer off, which is the clean way to combine them. Two plugins registering
 the `ar` language (`@mimateinn/dsh-i18n` does, with different coverage) will also
 fight over the same language id — pick one.
 
-**Terminology.** `بلاقن` is a deliberate choice: it is the form Arabic-speaking
-developers use in speech, while `plugin` stays in the technical namespaces
-(package names, paths, CLI output). Prefer the Latin word in the interface? The
-dictionary is one edit away — see [CONTRIBUTING.md](CONTRIBUTING.md).
+**Terminology.** The unified glossary ([data/glossary.yml](data/glossary.yml))
+follows a living, technical Modern Standard Arabic: Git and developer terms stay
+in English inside sound Arabic sentences (`Plugin` / `Plugins`, `Commit`,
+`Branch`, `Worktree`, `Token`, `Cache`, `Proxy`, `Relay`, …), while Arabic
+equivalents are unified (نموذج/نماذج, تفعيل/تعطيل vs تشغيل/إيقاف, الجولة,
+المخرجات, الاعتماديات, مهام الأتمتة, …). Colloquial transliterations
+(بلاقن, موديل, توكن, كاش) are banned. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 

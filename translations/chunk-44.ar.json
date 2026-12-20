@@ -3,7 +3,7 @@
   "sessionPanel#activity.duration.days": "{days}ي {hours}س",
   "sessionPanel#activity.duration.hours": "{hours}س {minutes}د",
   "sessionPanel#activity.duration.minutes": "{minutes}د {seconds}ث",
-  "sessionPanel#activity.duration.seconds": "{seconds}ث",
+  "sessionPanel#activity.duration.seconds": "{seconds} ث",
   "sessionPanel#activity.fold.less": "طيّ",
   "sessionPanel#activity.fold.more": "توسيع",
   "sessionPanel#activity.fold.name": "{label} ({section})",
@@ -19,7 +19,7 @@
   "sessionPanel#activity.status.failed": "فشل",
   "sessionPanel#activity.status.inactive": "غير نشط",
   "sessionPanel#activity.status.running": "قيد التشغيل",
-  "sessionPanel#activity.status.waiting": "بانتظار",
+  "sessionPanel#activity.status.waiting": "في الانتظار",
   "sessionPanel#activity.stop": "إيقاف",
   "sessionPanel#activity.stop.aria": "إيقاف {label}",
   "sessionPanel#activity.stop.confirm": "انقر مجددًا للإيقاف",
@@ -27,7 +27,7 @@
   "sessionPanel#activity.stop.stopping": "جارٍ الإيقاف",
   "sessionPanel#activity.tokens.million": "{value}M",
   "sessionPanel#activity.tokens.thousand": "{value}K",
-  "sessionPanel#activity.tokens.total": "{value} توكن",
+  "sessionPanel#activity.tokens.total": "{value} Token",
   "sessionPanel#island.part": "{title} {count}",
   "sessionPanel#island.separator": "، "
 }

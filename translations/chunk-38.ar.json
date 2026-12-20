@@ -9,8 +9,8 @@
   "execHost#nodeNotFound": "لم يُعثر على Node.js على {host}. ثبّت إصدارًا مدعومًا من Node.js أو وجّه خيار node للجهاز إلى ملف تنفيذي.",
   "execHost#nodeUnsupported": "إصدار Node.js على {host} غير مدعوم. ثبّت إصدارًا مدعومًا أو وجّه خيار node للجهاز إلى ملف تنفيذي آخر.",
   "execHost#sshDependencyMissing": "إحدى اعتماديات SSH أو Node.js ناقصة. تحقّق من عميل OpenSSH على هذا الجهاز ومن تثبيت Node.js على {host}.",
-  "execHost#sshHostKeyUntrusted": "مفتاح مضيف SSH الخاص بـ{host} غير موثوق. تحقّق من المفتاح، ثم أضفه إلى known_hosts أو اضبط hostKeys.",
-  "execHost#tipHost": "تُنفَّذ استدعاءات الأدوات على {host} في {cwd}. وتعرض شجرة الملفات والطرفيات والفروق في هذه النافذة مجلدًا فارغًا على هذا الجهاز.",
+  "execHost#sshHostKeyUntrusted": "مفتاح مضيف SSH لـ {host} غير موثوق. تحقّق من المفتاح، ثم أضفه إلى known_hosts أو اضبط hostKeys.",
+  "execHost#tipHost": "تُنفَّذ استدعاءات الأدوات على {host} في {cwd}. وتعرض شجرة الملفات والطرفيات وعروض Diff لهذه النافذة مجلدًا فارغًا على هذا الجهاز.",
   "execHost#tipLocal": "تُنفَّذ استدعاءات الأدوات على هذا الجهاز",
   "execHost#tipStale": "تُنفَّذ استدعاءات الأدوات على {handle} في {cwd}. لم يعد ذلك الجهاز متاحًا.",
   "execHost#unreachable": "تعذّر الوصول إلى {host}. تحقّق من أنه قيد التشغيل ويمكن الوصول إليه."

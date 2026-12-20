@@ -1,5 +1,5 @@
 {
-  "trajectory#record.effectivePromptNote": "التعليمات السارية عند هذه النقطة، مجمَّعة في موجّه واحد. يتسلّمها الموديل في رسالة نظام أولية تتبعها تحديثات تدريجية.",
+  "trajectory#record.effectivePromptNote": "التعليمات السارية عند هذه النقطة، مجمَّعة في موجّه واحد. يتسلّمها النموذج في رسالة نظام أولية تتبعها تحديثات تدريجية.",
   "trajectory#record.systemSection.added": "أُضيف",
   "trajectory#record.systemSection.cleared": "أُفرِغ",
   "trajectory#record.systemSection.removed": "أُزيل",

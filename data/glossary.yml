@@ -5,92 +5,336 @@
 # ships; `avoid` lists the renderings that were considered and rejected, so a new
 # batch does not relitigate them.
 #
+# Revised 2026-12-20 to match the owner review and the unified style guide:
+#   - no colloquial transliterations (بلاقن / موديل / توكن / كاش);
+#   - Git and developer terms stay clean English nouns inside Arabic prose;
+#   - Enable/Disable = تفعيل/تعطيل, Run/Stop = تشغيل/إيقاف, never mixed;
+#   - the Arabic terms below are unified across every namespace.
+#
 # Rules:
 #   - `do_not_translate: true` means the term stays Latin in Arabic copy.
 #   - Ordered from the most load-bearing terms to the least.
 
+# ── Plugins, platform, and runtime ──────────────────────────────────────────
+
+- term: plugin
+  en: Plugin / Plugins
+  ar: Plugin / Plugins
+  do_not_translate: true
+  avoid: [بلاقن, بلاقنات, بلاقناتي, بلاقنك, بلاقنه]
+  notes: |
+    A plugin is Plugin (masculine singular) and Plugins (non-human plural, feminine
+    singular agreement): «هذا Plugin», «تعمل Plugins بصلاحياتك», «صفحة Plugins»,
+    «Plugins لديّ». Do not write the colloquial «بلاقن». The ordinary Arabic noun
+    «إضافة» may still be used for an addition or a UI feature (Add a UI), not as the
+    name of the product feature.
+
+- term: bundle
+  en: Bundle / Package
+  ar: Bundle / الحزمة (Package)
+  avoid: [حزمة للاثنين معًا]
+  notes: A plugin Bundle is Bundle; an npm/app package is الحزمة (Package).
+
+- term: token
+  en: Token / Tokens
+  ar: Token / Tokens
+  do_not_translate: true
+  avoid: [توكن, توكنات, توكنًا, رمز]
+  notes: LLM usage and limits. «Bearer Token» is written in that order. «رمز» is reserved for codes and identifiers.
+
+- term: cache
+  en: Cache / Cache Hit / Cache Miss
+  ar: Cache / Cache Hit / Cache Miss
+  do_not_translate: true
+  avoid: [الكاش, كاش, الذاكرة المؤقتة, ذاكرة التخزين المؤقت, إصابة الكاش, إخفاق الكاش]
+  notes: 'Technical term stays Latin. Cache read/write: «قراءة من Cache» / «كتابة في Cache».'
+
+- term: proxy
+  en: Proxy
+  ar: Proxy
+  do_not_translate: true
+  avoid: [الوسيط]
+  notes: Network proxy. For a programming/CLI argument use «معطى» instead of «وسيط» to keep the two apart.
+
+- term: relay
+  en: Relay
+  ar: Relay
+  do_not_translate: true
+  avoid: [المرحّل, المرحل]
+  notes: LiveShare Relay server.
+
+- term: slot and factory
+  en: Slot / Slots / Factory
+  ar: Slot / Slots / Factory
+  do_not_translate: true
+  avoid: [الفتحات, فتحة, المصنع, مصنع]
+  notes: Slot tree = «شجرة Slots»; child slots = «Slots الفرعية».
+
+- term: compiler
+  en: Compiler
+  ar: Compiler
+  do_not_translate: true
+  avoid: [مترجم]
+
+- term: serialize
+  en: Serialize / Serialization
+  ar: Serialize
+  do_not_translate: true
+  avoid: [تسلسل, تسلسل السجل]
+  notes: «تعذّر تحويل هذا السجل (Serialize)».
+
+- term: methods
+  en: Methods
+  ar: الأساليب (Methods)
+  avoid: [الطرق]
+  notes: Programming methods in the inspector.
+
+- term: decoding
+  en: Decoding (LLM generation)
+  ar: التوليد (Decoding)
+  avoid: [فك الترميز]
+  notes: The LLM generation stage, not character decoding.
+
+- term: callback
+  en: Callback
+  ar: Callback
+  do_not_translate: true
+  avoid: [رد نداء]
+
+- term: shell and daemon
+  en: Shell / Daemon
+  ar: Shell / الخدمة الخلفية (Daemon)
+  avoid: [shell بحروف صغيرة]
+  notes: Shell stays Latin; Daemon is «الخدمة الخلفية (Daemon)».
+
+- term: script
+  en: Script / Scripts
+  ar: Scripts / النصوص البرمجية
+  avoid: [سكربت, سكربتات]
+  notes: Pick one wording per surface; «Scripts» is preferred for the runtime feature.
+
+- term: wildcards
+  en: Wildcards
+  ar: Wildcards / أحرف البدل
+  avoid: [رموزًا بديلة]
+
+- term: liveshare
+  en: LiveShare
+  ar: LiveShare
+  do_not_translate: true
+  avoid: [Liveshare]
+
+- term: sandbox
+  en: Sandbox
+  ar: البيئة المعزولة (Sandbox)
+  avoid: [الصندوق الرملي]
+  notes: Full form on first use, «بيئة معزولة» in running copy.
+
+# ── Git and code review — kept in English ───────────────────────────────────
+
+- term: git commit
+  en: Commit / Commits / Uncommitted
+  ar: Commit / Commits / Uncommitted
+  do_not_translate: true
+  avoid: [التزام, التزامات, غير مُلتزَمة, غير ملتزمة]
+  notes: «وصلت Commits جديدة», «إنشاء Merge commit», «تغييرات Uncommitted».
+
+- term: git branch
+  en: Branch / Branches / Base branch
+  ar: Branch / Branches / Base branch
+  do_not_translate: true
+  avoid: [فرع, فروع, الفرع الأساسي]
+  notes: In Git code only; a branch in a generic tree (subagent branches) may still be «فروع».
+
+- term: worktree
+  en: Worktree / Worktrees
+  ar: Worktree / Worktrees
+  do_not_translate: true
+  avoid: [شجرة العمل, أشجار العمل, شجرة عمل, أشجار عمل]
+  notes: 'Masculine singular, feminine singular agreement in the plural: «الاحتفاظ بـ Worktrees عند الأرشفة».'
+
+- term: rebase
+  en: Rebase
+  ar: Rebase
+  do_not_translate: true
+  avoid: [إعادة التطبيق]
+  notes: «التحديث عبر Rebase», «Rebase ثم الدمج».
+
+- term: squash
+  en: Squash
+  ar: Squash
+  do_not_translate: true
+  avoid: [الضغط]
+  notes: Keeps Squash distinct from Compaction («ضغط السياق»).
+
+- term: merge
+  en: Merge / Merge commit
+  ar: الدمج / Merge commit
+  do_not_translate: true
+  avoid: [التزام دمج]
+
+- term: stage
+  en: Stage / Unstage / Staged / Unstaged
+  ar: Stage / Unstage / Staged / Unstaged
+  do_not_translate: true
+  avoid: [الفهرس, مُفهرسة, غير مُفهرسة, إضافة إلى الفهرس]
+  notes: «إضافة الكل إلى Stage», «إزالة الملف من Stage».
+
+- term: git index
+  en: Index
+  ar: Index
+  do_not_translate: true
+  avoid: [الفهرس]
+  notes: Git's staging index; an index of plugins is «فهرس Plugins» and is unrelated.
+
+- term: head
+  en: HEAD / Detached HEAD
+  ar: HEAD / غير مرتبط بـ Branch
+  do_not_translate: true
+
+- term: checkout
+  en: Checkout
+  ar: Checkout
+  do_not_translate: true
+  avoid: [سحب الملفات, اسحب الكود]
+  notes: «تنفيذ Checkout للملفات»; «سحب» in the UI means dragging, not Git.
+
+- term: force push
+  en: Force Push
+  ar: Force Push
+  do_not_translate: true
+  avoid: [دفع الفرع قسريًا]
+
+- term: remote and fork point
+  en: Remote / Fork point
+  ar: Remote / Fork point
+  do_not_translate: true
+  avoid: [نقطة تفرّع, الفروع البعيدة]
+  notes: «Remote Branches», «لم يُعثَر على Fork point».
+
+- term: untracked
+  en: Untracked
+  ar: Untracked
+  do_not_translate: true
+  avoid: [غير متتبَّع, غير متتبَّعة]
+
+- term: diff
+  en: Diff
+  ar: Diff / فروق الكود
+  do_not_translate: true
+  avoid: [الفروقات, فروقات]
+
+- term: pull request
+  en: PR / MR / Change request
+  ar: PR / MR / طلب التغيير
+  do_not_translate: true
+  notes: PR and MR stay Latin; the generic host object in forgePanel is «طلب التغيير».
+
+- term: review thread
+  en: Thread / Threads
+  ar: Thread / Threads
+  do_not_translate: true
+  avoid: [السلسلة, السلاسل, حلّ السلسلة]
+  notes: «حسم Thread», «{count} من Threads غير المحسومة». Masculine singular, feminine singular agreement in the plural.
+
+- term: issues
+  en: Issues
+  ar: Issues / التذاكر / القضايا
+  do_not_translate: true
+  avoid: [المشكلات]
+  notes: GitHub/Linear Issues; an ordinary problem is «مشكلة».
+
+- term: lockfile and snapshot
+  en: Lockfile / Snapshot
+  ar: Lockfile / Snapshot
+  do_not_translate: true
+  avoid: [ملفات القفل, اللقطات المرجعية]
+
+- term: code host
+  en: Code host
+  ar: مستضيف الكود
+  avoid: [مضيف الكود]
+  notes: GitHub/GitLab as a code host.
+
+# ── Unified Arabic terms ────────────────────────────────────────────────────
+
 - term: session
-  en: session
-  ar: الجلسة
-  avoid: [المحادثة]
-  notes: A conversation with the agent. Never "chat".
+  en: session / child session
+  ar: الجلسة / الجلسة الفرعية
+  avoid: [جلسة الابن, جلسات الأبناء]
+  notes: A conversation with the agent. Never «الدردشة».
+
+- term: chat
+  en: Chat / conversation
+  ar: المحادثة
+  avoid: [الدردشة, دردشة]
 
 - term: workspace
   en: workspace
   ar: مساحة العمل
   avoid: [الفضاء, الورشة]
 
-- term: agent
-  en: agent
-  ar: وكيل
-  avoid: [عميل, روبوت]
+- term: agent and subagent
+  en: agent / subagent / subagents
+  ar: الوكيل / الوكيل الفرعي / الوكلاء الفرعيون
+  avoid: [عميل, روبوت, الوكلاء الفرعية]
+  notes: 'Keep masculine rational agreement for agents: «يستخدم الوكلاء الفرعيون…»، «نماذجهم».'
 
-- term: subagent
-  en: subagent
-  ar: وكيل فرعي
-  notes: Child agent. Keep the "فرعي" qualifier.
+- term: agent preset
+  en: agent preset
+  ar: إعداد مسبق للوكيل
+  avoid: [وضع]
 
 - term: tool
   en: tool
   ar: أداة
   avoid: [آلة]
 
-- term: plugin
-  en: plugin
-  ar: بلاقن
-  avoid: [إضافة]
-  notes: |
-    Deliberate: it is the form Arabic-speaking developers use in speech. `plugin`
-    stays Latin in technical namespaces (package names, paths, CLI output). See
-    the Terminology note in README.md for the rationale.
-
-- term: bundle
-  en: bundle
-  ar: حزمة
-  notes: A plugin bundle. "package" is الحزمة البرمجية to keep the two apart.
+- term: model
+  en: Model / Models
+  ar: نموذج / نماذج
+  avoid: [موديل, موديلات, موديلًا]
+  notes: Use the established Arabic term for AI models.
 
 - term: provider
   en: provider
   ar: مزوّد
 
-- term: model
-  en: model
-  ar: موديل
-  avoid: [نموذج]
-  notes: Loanword is the developer convention; "نموذج" reads as a data model here.
-
-- term: token
-  en: token
-  ar: توكن
-  avoid: [رمز]
-  notes: LLM tokens. "رمز" is reserved for codes and identifiers.
-
 - term: context
   en: context
   ar: السياق
 
+- term: compaction
+  en: Compaction / Compact / Compacted
+  ar: ضغط السياق / موجز أو مختصر / مضغوط
+  avoid: [الضغط لـ Squash]
+  notes: A compact view is «موجز/مختصر»; compacted history is «مضغوط».
+
 - term: reasoning
-  en: reasoning
-  ar: الاستدلال
+  en: reasoning / reasoning effort
+  ar: الاستدلال / جهد الاستدلال
   avoid: [التفكير]
-  notes: The model's reasoning tokens. "تفكير" is used for the Think column only.
+  notes: «تفكير» is used for the Think column only when the source says thinking.
 
 - term: effort
   en: effort
   ar: الجهد
-  notes: As in reasoning effort.
 
 - term: system prompt
   en: system prompt
   ar: موجّه النظام
   avoid: [طلب النظام]
-  notes: Not "the system's request" — this is the instruction that steers the model.
+  notes: The instruction that steers the model.
+
+- term: prompt
+  en: prompt
+  ar: الموجّه
 
 - term: turn
-  en: turn
-  ar: الدورة
-  avoid: [الجولة]
-  notes: One model turn. "جولة" is round-based (iterations), not a turn.
+  en: Turn
+  ar: الجولة
+  avoid: [الدورة]
+  notes: «فشلت هذه الجولة», «Turn / step» → «الجولة / الخطوة». Keep «Goal round» = «جولة الهدف» distinct by context.
 
 - term: step
   en: step
@@ -126,12 +370,6 @@
   en: account
   ar: حساب
 
-- term: sandbox
-  en: sandbox
-  ar: البيئة المعزولة
-  avoid: [الصندوق الرملي]
-  notes: Full form on first use, "بيئة معزولة" in running copy.
-
 - term: terminal
   en: terminal
   ar: الطرفية
@@ -140,16 +378,11 @@
 - term: job
   en: job
   ar: مهمة
-  notes: Background job. A scheduled item is also مهمة; the panel disambiguates.
+  notes: Background job = «مهمة خلفية»; a scheduled item is «تذكير مجدول» or «مهمة أتمتة», disambiguated by surface.
 
 - term: skill
   en: skill
   ar: مهارة
-
-- term: compaction
-  en: compaction
-  ar: ضغط
-  notes: Context compaction.
 
 - term: checkpoint
   en: checkpoint
@@ -162,16 +395,133 @@
 - term: code
   en: code
   ar: الكود
-  avoid: [الشيفرة]
+  avoid: [الشيفرة, شيفرة, سكربت]
   notes: Unified by data/term-map.json so batches cannot split it again.
 
-- term: cache
-  en: cache
-  ar: الكاش
-  avoid: [الذاكرة المؤقتة]
-  notes: |
-    Developer speech. The token-usage family reads إصابة الكاش / إدخال من الكاش /
-    كتابة في الكاش; "إصابة الذاكرة المؤقتة" was a literal calque and was removed.
+- term: enable and disable
+  en: 'Enable / Disable (state: enabled / disabled)'
+  ar: 'تفعيل / تعطيل (الحالة: مُفعَّل / مُعطَّل)'
+  avoid: [تشغيل, إيقاف]
+  notes: Separate from Run/Stop. «Enable and run» = «تفعيل وتشغيل».
+
+- term: run and stop
+  en: 'Run / Stop (state: running / stopped)'
+  ar: 'تشغيل / إيقاف (الحالة: قيد التشغيل / متوقف)'
+  avoid: [تفعيل, تعطيل]
+  notes: «Stop» is إيقاف, «Disable» is تعطيل.
+
+- term: automation task
+  en: automation task / automation tasks
+  ar: مهمة أتمتة / مهام الأتمتة
+  avoid: [مهمة آلية, مهام آلية, المهام الآلية]
+  notes: Unified across schedule.catalog, conversation, and tool titles.
+
+- term: deployment
+  en: deployment
+  ar: التنصيب / بيئة التشغيل
+  avoid: [النشر]
+  notes: «النشر» is reserved for publishing; «هذا النشر» for a deployment is forbidden.
+
+- term: dependencies
+  en: dependencies
+  ar: الاعتماديات
+  avoid: [التبعيات]
+
+- term: output
+  en: output / outputs
+  ar: المخرجات
+  avoid: [الخرج, المخَرج, الناتج]
+  notes: «Expected output» = «المخرجات المتوقعة»; «Output tokens» = «Tokens المخرجات».
+
+- term: wrap lines
+  en: Wrap lines / Unwrap lines
+  ar: التفاف الأسطر / إيقاف التفاف الأسطر
+  avoid: [لف الأسطر, لفّ, عدم لف, عدم التفاف الأسطر]
+
+- term: syntax highlighting
+  en: Syntax highlighting
+  ar: تلوين الصياغة
+  avoid: [تظليل الصيغة, إبراز الكود النحوي]
+
+- term: recursion depth
+  en: Recursion depth
+  ar: عمق التداخل (Recursion)
+  avoid: [عمق التعاقب, التعاقب]
+
+- term: transcribe and transcript
+  en: Transcribe / Transcript
+  ar: تفريغ الكلام / النص المُفرَّغ
+  avoid: [نسخ النص, النص المنسوخ]
+  notes: Voice input turns speech into text; «نسخ» is reserved for Copy.
+
+- term: deprecated
+  en: Deprecated
+  ar: متوقَّف الدعم (Deprecated)
+  avoid: [مهمَل]
+
+- term: prerelease
+  en: Prerelease
+  ar: إصدار تمهيدي (Prerelease)
+  avoid: [تجريبي]
+  notes: «تجريبي» is Experimental.
+
+- term: experimental
+  en: Experimental
+  ar: تجريبي
+
+- term: up to date
+  en: Up to date
+  ar: أحدث إصدار
+  avoid: [محدَّث]
+
+- term: settled
+  en: Settled / Unsettled
+  ar: مكتمل / غير مكتمل
+  avoid: [محسوم, غير محسوم]
+  notes: In stats; review threads keep «محسوم/غير محسومة» with Threads.
+
+- term: throughput
+  en: Throughput
+  ar: معدّل التدفق (Throughput)
+  avoid: [الإنتاجية]
+
+- term: graphics driver
+  en: Graphics driver
+  ar: تعريف بطاقة الرسوميات (Graphics Driver)
+  avoid: [برنامج تشغيل الرسومات]
+
+- term: containing folder
+  en: Containing folder
+  ar: المجلد المحتوي
+  avoid: [المجلد الحاوي]
+
+- term: tab
+  en: Tab / Tabs
+  ar: تبويب / تبويبات
+  avoid: [علامة تبويب]
+
+- term: character
+  en: Character
+  ar: حرف
+  avoid: [محرف]
+
+- term: mark as read and viewed
+  en: Mark as read / Mark as viewed
+  ar: تمييز كمقروء / تمييز كمُعايَن
+  avoid: [تعليم, علّم, "تعليم {name} كمُشاهَد"]
+  notes: «Viewed» state = «مُعايَن».
+
+- term: entry
+  en: Entry / Entries
+  ar: عنصر / عناصر
+  avoid: [المدخلات, مدخل]
+  notes: In file trees and slot lists; «المدخلات» is read as Inputs.
+
+- term: steer
+  en: Steer
+  ar: توجيه فوري (Steer)
+  avoid: [إدراج في قائمة الانتظار]
+  notes: Distinct from Queue = «قائمة الانتظار».
 
 - term: archive
   en: archive
@@ -193,29 +543,19 @@
   en: default
   ar: افتراضي
 
-- term: enable / disable
-  en: enable, disable
-  ar: تشغيل, إيقاف
-  avoid: [تمكين, تعطيل, تفعيل]
-  notes: Preferred pair. "تفعيل" appears only where the noun form is required.
-
 - term: settings
   en: settings
   ar: الإعدادات
-  notes: A single one is إعداد; a preset is إعداد مسبق (see: agent preset).
-
-- term: agent preset
-  en: agent preset
-  ar: إعداد مسبق للوكيل
-  avoid: [وضع]
+  notes: A single one is «إعداد»; a preset is «إعداد مسبق» (see agent preset).
 
 - term: shortcut
   en: shortcut
   ar: مفتاح اختصار
 
-# Kept in Latin script in Arabic copy.
+# ── Source terms that stay Latin in both languages ──────────────────────────
+
 - term: brand and protocol names
-  en: DSH, DeepSeek, DeepSeek Harness, JSON, JSONL, YAML, Markdown, HTML, CSS, API, URL, HTTP, HTTPS, MCP, SDK, CLI, pnpm, npm, Git, GitHub, React, TypeScript, Node, Windows, macOS, Linux
+  en: DSH, DeepSeek, DeepSeek Harness, JSON, JSONL, YAML, Markdown, HTML, CSS, API, URL, HTTP, HTTPS, MCP, SDK, CLI, pnpm, npm, Git, GitHub, GitLab, Linear, Notion, Feishu, DingTalk, WeCom, React, TypeScript, Node, Windows, macOS, Linux
   do_not_translate: true
 
 - term: slash commands
