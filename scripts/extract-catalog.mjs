@@ -54,15 +54,51 @@ try {
   process.exit(1)
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+/**
+ * A GitHub API call that survives throttling.
+ *
+ * GitHub caps code search at 30 requests a minute and has answered 429 in the
+ * middle of pagination, which used to fail the whole extraction (the scheduled
+ * sync died at step 2). Honour the server's own wait — `retry-after` seconds,
+ * the "try again in 4.36s" hint in the message, or the core
+ * `x-ratelimit-reset` epoch — and retry transient 5xx with exponential backoff.
+ */
+const MAX_ATTEMPTS = 6
+const MAX_WAIT_MS = 60_000
+
+const waitFrom = (response, text) => {
+  const retryAfter = Number(response.headers.get('retry-after'))
+  if (Number.isFinite(retryAfter) && retryAfter > 0) return retryAfter * 1000
+  const hint = /try again in\s+([0-9.]+)\s*s/i.exec(text)
+  if (hint) return Number(hint[1]) * 1000 + 500
+  const reset = Number(response.headers.get('x-ratelimit-reset'))
+  if (Number.isFinite(reset) && reset > 0) return Math.max(reset * 1000 - Date.now(), 1000)
+  return 1000
+}
+
 const api = async (path) => {
-  const response = await fetch(`https://api.github.com${path}`, {
-    headers: Object.assign(
-      { accept: 'application/vnd.github+json', 'user-agent': 'dsh-arabic-extract' },
-      TOKEN ? { authorization: `Bearer ${TOKEN}` } : {}
-    )
-  })
-  if (!response.ok) throw new Error(`GitHub ${response.status} on ${path}: ${(await response.text()).slice(0, 200)}`)
-  return response.json()
+  for (let attempt = 1; ; attempt += 1) {
+    const response = await fetch(`https://api.github.com${path}`, {
+      headers: Object.assign(
+        { accept: 'application/vnd.github+json', 'user-agent': 'dsh-arabic-extract' },
+        TOKEN ? { authorization: `Bearer ${TOKEN}` } : {}
+      )
+    })
+    if (response.ok) return response.json()
+    const text = (await response.text()).slice(0, 400)
+    const rateLimited = response.status === 429 ||
+      (response.status === 403 && /rate limit|abuse detection/i.test(text))
+    const transient = response.status >= 500
+    if (attempt < MAX_ATTEMPTS && (rateLimited || transient)) {
+      const wait = Math.min(rateLimited ? waitFrom(response, text) : 1000 * 2 ** (attempt - 1), MAX_WAIT_MS)
+      console.warn(`     GitHub ${response.status} on ${path} — retry ${attempt}/${MAX_ATTEMPTS - 1} in ${(wait / 1000).toFixed(1)}s`)
+      await sleep(wait)
+      continue
+    }
+    throw new Error(`GitHub ${response.status} on ${path}: ${text.slice(0, 200)}`)
+  }
 }
 
 const raw = async (path) => {
