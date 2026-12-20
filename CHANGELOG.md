@@ -3,6 +3,38 @@
 Every release below is published to npm through trusted publishing (OIDC) with a
 provenance attestation, and every one carries the suite results it was cut from.
 
+## 0.4.9 — 2026-12-20
+
+The upstream sync is healthy again, and its first catch is translated: **82 namespaces /
+5,882 strings at 100%**. The catalog has moved from the 0.3.0-rc.4 tag to `master`
+(`9e7a0955`): 66 new keys, 25 retired keys and 30 reworded strings.
+
+- **66 new strings in six namespaces**: execHost 28, pluginManager 22, connectors 6,
+  settings.account 6, schedule.catalog 3, model 1 — the new "this machine" execHost
+  labels, the unified plugin-manager navigation, the connectors import sources and the
+  account greetings.
+- **30 strings the source reworded were re-read**: execHost no longer calls the daemon
+  the "execution-host daemon" ("the daemon", "the machine"); "Local machine" became
+  "This machine"; the plugin manager's tabs shortened to Built-in / Experimental / My
+  plugins; the PTC guide dropped its sentence about the workflow tool; "Off" in the
+  reasoning levels now explains the optional API value. 25 keys the source removed were
+  retired.
+- **the scheduled Upstream sync can open its pull request again.** The repository now
+  allows GitHub Actions to create pull requests, and `scripts/extract-catalog.mjs`
+  retries a throttled GitHub API (`retry-after`, the "try again in Xs" hint,
+  `x-ratelimit-reset`, 5xx backoff) and falls back to scanning `packages/` from the tree
+  listing when code search stays 429 for the Actions token. The workflow opened PR #4
+  with the catalog diff; the translation went in on that branch, CI went green on Node
+  20/22/24 and the PR was squash-merged.
+- 192 pinned `{count}` values after regenerating the pins (two new, two retired); the
+  docs now say 5,882.
+
+Cut from: 82 namespaces / 5,882 strings at 100% · direction 67 · locale 33 ·
+golden 45 · fonts 28 · 192 `{count}` values pinned · consistency lint 0 findings ·
+bench 1034 style reads (baseline 1034) · browser 10/10 · docs 0 mismatches ·
+verify-fixes 14/14 · shimmer 15/15 and card 9/9 on the installed 0.3.0-rc.4 ·
+peer OK.
+
 ## 0.4.8 — 2026-12-17
 
 The pack follows DSH 0.3.0: **82 namespaces / 5,841 strings at 100%**, and the
