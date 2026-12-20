@@ -1,7 +1,7 @@
 {
-  "ref": "dsh-v0.3.0-rc.4",
-  "commit": "22a53e17f6b4c38096bfa655da76c46f2f9887b3",
-  "extractedAt": "2026-12-17T16:18:30.317Z",
+  "ref": "master",
+  "commit": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "extractedAt": "2026-12-20T17:22:58.917Z",
   "namespaces": 82,
-  "keys": 5841
+  "keys": 5882
 }

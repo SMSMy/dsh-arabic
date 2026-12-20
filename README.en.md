@@ -145,7 +145,7 @@ Registered through the official locale service (`ctx.locale.addLanguage` +
 `ctx.locale.register`), which is the mechanism the app itself uses — no DOM
 string replacement, no monkey-patching:
 
-- **82 namespaces / 5,841 keys** taken from the official DSH source
+- **82 namespaces / 5,882 keys** taken from the official DSH source
 - keys we do not translate fall back to English automatically (`fallback: 'en'`)
 - pick **العربية** in *Settings → General → Language*
 
