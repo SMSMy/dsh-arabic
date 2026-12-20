@@ -10,8 +10,9 @@
  *   1. lists the official repo tree and picks every locale dictionary source
  *      (a `locales.ts`, a `locale.ts`, or any file inside a `locales` folder,
  *      excluding tests)
- *   2. finds every `locale.register(...)` call site (GitHub code search) so each
- *      dictionary can be mapped to the namespace it is actually registered under
+ *   2. finds every `locale.register(...)` call site — GitHub code search, or a
+ *      scan of the source tree when that endpoint throttles the Actions token —
+ *      so each dictionary can be mapped to the namespace it is actually registered under
  *   3. downloads both sets into `.cache/extract/` (cached — re-runs are local)
  *   4. transpiles each dictionary with esbuild (bundling siblings when a file
  *      composes its dictionary from other files) and reads the exported English
@@ -78,7 +79,7 @@ const waitFrom = (response, text) => {
   return 1000
 }
 
-const api = async (path) => {
+const api = async (path, { attempts = MAX_ATTEMPTS } = {}) => {
   for (let attempt = 1; ; attempt += 1) {
     const response = await fetch(`https://api.github.com${path}`, {
       headers: Object.assign(
@@ -91,9 +92,9 @@ const api = async (path) => {
     const rateLimited = response.status === 429 ||
       (response.status === 403 && /rate limit|abuse detection/i.test(text))
     const transient = response.status >= 500
-    if (attempt < MAX_ATTEMPTS && (rateLimited || transient)) {
+    if (attempt < attempts && (rateLimited || transient)) {
       const wait = Math.min(rateLimited ? waitFrom(response, text) : 1000 * 2 ** (attempt - 1), MAX_WAIT_MS)
-      console.warn(`     GitHub ${response.status} on ${path} — retry ${attempt}/${MAX_ATTEMPTS - 1} in ${(wait / 1000).toFixed(1)}s`)
+      console.warn(`     GitHub ${response.status} on ${path} — retry ${attempt}/${attempts - 1} in ${(wait / 1000).toFixed(1)}s`)
       await sleep(wait)
       continue
     }
@@ -136,21 +137,65 @@ console.log(`     ${dictionaryPaths.length} dictionary sources`)
 
 /* -------------------------------------------------- 2. register call sites --- */
 
-console.log('2/5  searching for locale.register call sites')
-const sites = []
+console.log('2/5  locating locale.register call sites')
+
 // GitHub code search may return a short page before the result set is empty,
 // so paginate until an empty page rather than trusting the first page length.
-for (let page = 1; page <= 10; page += 1) {
-  const result = await api(`/search/code?q=repo:${OWNER}/${REPO}+%22locale.register%22&per_page=100&page=${page}`)
-  const items = result.items || []
-  console.log(`     page ${page}: ${items.length} result(s)${page === 1 ? ` of ${result.total_count}` : ''}`)
-  for (const item of items) sites.push(item.path)
-  if (items.length === 0) break
+const searchSites = async () => {
+  const found = []
+  try {
+    for (let page = 1; page <= 10; page += 1) {
+      // Few attempts: when search is throttled for this token the fallback below
+      // is faster than waiting the endpoint out.
+      const result = await api(`/search/code?q=repo:${OWNER}/${REPO}+%22locale.register%22&per_page=100&page=${page}`, { attempts: 3 })
+      const items = result.items || []
+      console.log(`     page ${page}: ${items.length} result(s)${page === 1 ? ` of ${result.total_count}` : ''}`)
+      for (const item of items) found.push(item.path)
+      if (items.length === 0) break
+    }
+    return found
+  } catch (err) {
+    // The Actions GITHUB_TOKEN has been answered 429 for code search even after
+    // its own "try again in Xs" wait passed. The whole source tree is a few
+    // thousand files and the raw host is not search-limited: scan it instead.
+    console.warn(`     code search unavailable (${String(err && err.message).split('\n')[0]})`)
+    return null
+  }
 }
+
+const scanTreeSites = async () => {
+  const candidates = paths.filter((path) =>
+    path.startsWith('packages/') &&
+    !/\/tests?\//.test(path) &&
+    !/\.d\.ts$/.test(path) &&
+    /\.(ts|tsx|js|mjs|cjs)$/.test(path))
+  console.log(`     scanning ${candidates.length} source files from the tree`)
+  const found = []
+  let next = 0
+  const workers = Array.from({ length: 12 }, async () => {
+    while (next < candidates.length) {
+      const path = candidates[next++]
+      let source = null
+      for (let attempt = 1; attempt <= 3 && source === null; attempt += 1) {
+        try { source = await raw(path) } catch (err) {
+          if (attempt === 3) throw err
+          await sleep(400 * attempt)
+        }
+      }
+      if (source.includes('locale.register')) found.push(path)
+    }
+  })
+  await Promise.all(workers)
+  return found
+}
+
+let sites = process.env.DSH_EXTRACT_NO_SEARCH === '1' ? null : await searchSites()
+const via = sites ? 'code search' : 'tree scan'
+if (!sites) sites = await scanTreeSites()
 const sitePaths = [...new Set(sites)]
   .filter((path) => /\.(ts|js)$/.test(path) && !/\/tests?\//.test(path))
   .sort()
-console.log(`     ${sitePaths.length} call sites`)
+console.log(`     ${sitePaths.length} call sites (${via})`)
 
 /* ------------------------------------------------------------ 3. download --- */
 
