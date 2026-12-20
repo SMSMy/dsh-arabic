@@ -99,7 +99,6 @@
   "conversation#detail.empty": "لا نتائج",
   "conversation#detail.event.neighbors": "الأحداث المحيطة",
   "conversation#detail.field.agent": "معرّف الوكيل",
-  "conversation#detail.field.agents": "الوكلاء المُشغَّلون",
   "conversation#detail.field.availability": "التوفر",
   "conversation#detail.field.bestMatch": "أفضل تطابق",
   "conversation#detail.field.callId": "معرّف الاستدعاء",

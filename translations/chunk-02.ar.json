@@ -1,7 +1,4 @@
 {
-  "conversation#detail.ralph.limit": "تم بلوغ حد الجولات",
-  "conversation#detail.ralph.reportedBlocker": "أبلغ العامل عن عائق",
-  "conversation#detail.ralph.reportedComplete": "أبلغ العامل عن الإنجاز",
   "conversation#detail.receipt.alreadyFinished": "منتهٍ بالفعل",
   "conversation#detail.receipt.cancel": "طُلب الإلغاء",
   "conversation#detail.receipt.closed": "مغلق",
@@ -11,7 +8,6 @@
   "conversation#detail.receipt.signal": "تم تسليم الإشارة",
   "conversation#detail.receipt.started": "بدأ",
   "conversation#detail.recordedResult": "النتيجة المسجّلة",
-  "conversation#detail.report.nextSteps": "العمل المتبقي",
   "conversation#detail.schedule.count": "{count} من المهام الآلية",
   "conversation#detail.schedule.cron": "Cron {expression} ({zone})",
   "conversation#detail.schedule.daily": "كل يوم في {time} ({zone})",
@@ -63,7 +59,6 @@
   "conversation#detail.weekday.6": "السبت",
   "conversation#detail.weekday.7": "الأحد",
   "conversation#detail.weekday.join": "، ",
-  "conversation#detail.workflow.script": "نص سير العمل",
   "conversation#detail.yes": "نعم",
   "conversation#details.running": "قيد التشغيل…",
   "conversation#diff.collapseAria": "طيّ الفروقات",

@@ -16,7 +16,6 @@
   "conversation#tool.activity.skills": "تحميل مهارة",
   "conversation#tool.activity.tasks": "إدارة المهام",
   "conversation#tool.activity.web": "الويب",
-  "conversation#tool.activity.workflows": "سير عمل",
   "chat#message.retry.countdown": "{seconds}ث",
   "chat#message.retry.inspect": "فحص",
   "chat#message.retry.title": "{label} ({retry}/{maximum})",
