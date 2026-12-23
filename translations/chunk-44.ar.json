@@ -29,5 +29,14 @@
   "sessionPanel#activity.tokens.thousand": "{value}K",
   "sessionPanel#activity.tokens.total": "{value} Token",
   "sessionPanel#island.part": "{title} {count}",
-  "sessionPanel#island.separator": "، "
+  "sessionPanel#island.separator": "، ",
+  "sessionPanel#environment.label": "بيئة مساحة العمل",
+  "sessionPanel#folder.actions": "إجراءات {name}",
+  "sessionPanel#folder.label": "مجلد",
+  "sessionPanel#folder.unavailable": "المجلد غير متاح",
+  "sessionPanel#folder.unavailableTag": "غير متاح",
+  "sessionPanel#project.edit": "تعديل مساحة العمل",
+  "sessionPanel#project.more": "المجلد الرئيسي {name}، و{count} من المجلدات الأخرى",
+  "sessionPanel#project.moreUnavailable": "المجلد الرئيسي {name}، و{count} من المجلدات الأخرى؛ غير المتاحة: {unavailable}",
+  "sessionPanel#project.unavailable": "المجلد الرئيسي غير متاح"
 }

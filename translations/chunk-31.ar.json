@@ -46,7 +46,7 @@
   "pluginManager#platformWin32": "Windows",
   "pluginManager#platformWsl": "WSL",
   "pluginManager#pluginReferenceSection": "Plugins",
-  "pluginManager#reasonUnsupportedPlatformList": "هذا Plugin يدعم {platforms} فقط.",
+  "pluginManager#reasonUnsupportedPlatformList": "هذا Plugin لا يدعم نظام التشغيل هذا؛ لا يدعم إلا {platforms}.",
   "pluginManager#refreshChecking": "جارٍ الفحص عن تحديثات {current}/{total}",
   "pluginManager#refreshCount": "{current}/{total}",
   "workspace#menu.archiveAllSessions": "أرشفة كل الجلسات",

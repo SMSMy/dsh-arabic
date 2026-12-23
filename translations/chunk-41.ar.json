@@ -9,7 +9,7 @@
   "directory-browser#browser.newFolder": "مجلد جديد",
   "directory-browser#browser.open": "فتح",
   "directory-browser#browser.showHidden": "إظهار الملفات المخفية",
-  "directory-browser#browser.title": "اختيار مجلد مساحة العمل",
+  "directory-browser#browser.title": "اختيار مجلد",
   "directory-browser#browser.truncated": "المجلدات أكثر من أن تُدرج؛ لا يُعرض إلا أولها.",
   "directory-browser#browser.untitledFolder": "مجلد بلا عنوان"
 }

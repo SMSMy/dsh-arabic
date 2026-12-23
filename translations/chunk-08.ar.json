@@ -80,7 +80,6 @@
   "settings#desktop.update.ready": "تثبيت وإعادة التشغيل",
   "settings#desktop.update.retry": "إعادة محاولة التحديث",
   "settings#desktop.update.stopFailed": "تعذّر إيقاف المهام بأمان. لم يُثبَّت التحديث. أعد المحاولة لاحقًا.",
-  "settings#desktop.update.tasksChanged": "بدأت مهام جديدة. أكّد مرة أخرى لإيقاف المهام والتحديث.",
   "settings#desktop.update.tasksUnavailable": "حالة المهام غير متاحة. حاول التحديث مرة أخرى عندما تصبح مساحة العمل جاهزة.",
   "settings#desktop.update.verifying": "جارٍ التحقق من ملفات التحديث…",
   "settings#desktop.update.versionDetail": "{label}: {version}",

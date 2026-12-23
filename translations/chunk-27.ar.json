@@ -182,7 +182,7 @@
   "liveshare#viewer.reason.share-not-writable": "لا يسمح المالك بالكتابة في هذه الجلسة",
   "liveshare#viewer.reason.share-stopped": "أُوقفت المشاركة",
   "liveshare#viewer.reason.source-session-mismatch": "أشار الفرع إلى جلسة مغايرة للجلسة التي تحملها المشاركة",
-  "liveshare#viewer.reason.source-write-unavailable": "لم يستطع هذا المضيف تقييد الجلسة المشتركة ضمن حدوده، فلا يمكنه التعامل معها",
+  "liveshare#viewer.reason.source-write-unavailable": "لم يُنهِ هذا المضيف بعد إعداد حدود تنفيذ الجلسة المشتركة، لذا لا يمكنه تشغيلها الآن؛ أعد المحاولة لاحقًا، وتواصل مع المالك إن استمر الفشل.",
   "liveshare#viewer.reason.unconfirmed": "تعذّر تأكيد الحالة الراهنة لهذه المشاركة؛ وتبقى للقراءة فقط حتى تتأكد حالتها",
   "liveshare#viewer.reason.viewer-not-authorized": "لم يعد لحسابك وصول إلى هذه المشاركة",
   "liveshare#viewer.reason.write-not-implemented": "بيئة التشغيل هذه لا تدعم الكتابة بعد",
@@ -218,5 +218,5 @@
   "liveshare#viewer.title": "جلسة LiveShare للقراءة فقط",
   "liveshare#viewer.transcriptLabel": "محتوى الجلسة (للقراءة فقط)",
   "liveshare#viewer.unreachable": "LiveShare: لم يصل {subject} إلى Relay، وجارٍ إعادة المحاولة",
-  "liveshare#viewer.writeUnavailableNote": "منح المالك صلاحية الكتابة، لكن هذه الجلسة لا يمكن تشغيلها الآن؛ وسيصبح الإرسال متاحًا بمجرد تجهيزها."
+  "liveshare#viewer.driveUnavailableNote": "لا تستطيع هذه الجلسة المشتركة استقبال الرسائل الآن؛ حدّث الصفحة وأعد المحاولة، وتواصل مع المالك إن استمر الفشل."
 }

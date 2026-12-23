@@ -3,6 +3,42 @@
 Every release below is published to npm through trusted publishing (OIDC) with a
 provenance attestation, and every one carries the suite results it was cut from.
 
+## 0.4.11 — 2026-12-24
+
+Follows the DSH **0.3.0-rc.5** desktop and **0.4.0-alpha.1** CLI releases: the
+official key set was re-extracted from `master` (`e018ed8b99ec`) and the Arabic
+pack is **83 namespaces / 5,759 strings at 100%**.
+
+- **212 new strings translated** (117 reused from retired or unchanged entries):
+  two namespaces join the pack — `codeViewer` (19 keys for the new in-file search
+  and document viewer surface) and `worktreeUi` (91 keys moved out of `forgePanel`
+  for the standalone worktree workflow). The rest cover failed PDF page notices
+  (five strings shared by the eight preview namespaces), auxiliary model settings
+  («النماذج المساعدة» alongside the primary model), multi-folder workspaces,
+  session-panel folder rows, queue resume, and plugin-manager package errors.
+- **21 reworded English strings updated**, including «إغلاق تفاصيل الصفحة» across
+  the preview family, provider and platform errors, main-folder labels, and error
+  strings that no longer carry `{reason}`.
+- **335 retired keys removed**, including the whole `sidebarSourcePreview`
+  namespace (82 keys; superseded by `codeViewer`) and 77 worktree keys moved to
+  `worktreeUi`. Preview namespaces are now eight and stay in sync at 66 shared
+  keys each.
+- **Runtime record updated:** added `0.3.0-rc.5` (installed Desktop app,
+  2026-12-24) and `0.4.0-alpha.1` (CLI, verified from its published npm
+  packages); shimmer 15/15 and card 9/9 pass on the installed 0.3.0-rc.5 archive.
+  The style QA Gate now tracks the eight current preview namespaces and the
+  glossary gains `نموذج مساعد / نماذج مساعدة`; 199 `{count}` values are pinned.
+- **Documentation refreshed:** README.md and README.en.md put Install directly
+  after the intro, use the current 83 namespaces / 5,759 strings, list the new
+  tested runtimes, document `scripts/qa-gate.mjs` and `data/plural-pins.json`,
+  and tighten Arabic copy and typography; the market entry carries the new count.
+
+Cut from: 83 namespaces / 5,759 strings at 100% · direction 67/67 · locale 33/33 ·
+golden 45/45 · fonts 28/28 · 199 `{count}` values pinned · consistency lint 0 ·
+QA Gate PASS (0 findings) · docs 0 mismatches · live-status 154/1/10 on record ·
+bench 1034 style reads (baseline 1034) · browser 10/10 · peer OK (DSH
+0.3.0-rc.5; CLI 0.4.0-alpha.1 recorded from published packages).
+
 ## 0.4.10 — 2026-12-20
 
 A full quality pass over the Arabic pack from the owner's review and the unified

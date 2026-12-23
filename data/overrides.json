@@ -10,7 +10,6 @@
   "sidebarPdf#password": "يتطلب ملف PDF هذا كلمة مرور؛ لا تُدعم المعاينات المحمية بكلمة مرور.",
   "sidebarCodePreview#password": "يتطلب ملف PDF هذا كلمة مرور؛ لا تُدعم المعاينات المحمية بكلمة مرور.",
   "sidebarDocumentPreview#password": "يتطلب ملف PDF هذا كلمة مرور؛ لا تُدعم المعاينات المحمية بكلمة مرور.",
-  "sidebarSourcePreview#password": "يتطلب ملف PDF هذا كلمة مرور؛ لا تُدعم المعاينات المحمية بكلمة مرور.",
   "settings.locale#copy.optionsHint": "{action}؛ انقر بزر الفأرة الأيمن لخيارات النسخ",
   "common#copy.optionsHint": "{action}؛ انقر بزر الفأرة الأيمن لخيارات النسخ",
   "settings.locale#markdown.truncatedCharacters": "… اقتُطع عند {total} من الأحرف",

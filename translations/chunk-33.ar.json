@@ -153,5 +153,7 @@
   "cuaActions#windowsSessionUnknown": "تعذّر اكتشاف سطح مكتب متاح. شغّل DeepSeek Harness في جلسة سطح مكتب مسجّل الدخول إليها، ثم أعد المحاولة.",
   "cuaActions#windowsSessionUnknownTitle": "جلسة سطح المكتب غير متاحة",
   "cuaActions#windowsSetupBody": "سطح المكتب مقفل. افتح قفله وأعد المحاولة.",
-  "cuaActions#windowsSetupTitle": "التحقق من بيئة سطح المكتب"
+  "cuaActions#windowsSetupTitle": "التحقق من بيئة سطح المكتب",
+  "cuaActions#failedDisable": "تعذّر التعطيل",
+  "cuaActions#failedEnable": "تعذّر التفعيل"
 }

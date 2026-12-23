@@ -4,7 +4,6 @@
   "pluginManager#reasonIncompatibleVersion": "{plugin} غير متوافق مع DSH {runtime} (يتطلب {requirements})؛ قد يؤدي تشغيله إلى أعطال أو فقدان بيانات.",
   "pluginManager#reasonIncompatibleVersionUnnamed": "هذا Plugin غير متوافق مع إصدار DSH قيد التشغيل؛ قد يؤدي تشغيله إلى أعطال أو فقدان بيانات.",
   "pluginManager#reasonInvalidSpec": "أدخل اسم حزمة أو عنوانًا صالحًا.",
-  "pluginManager#reasonLabel": "السبب",
   "pluginManager#reasonManagementRequired": "تحتاجه إدارة Plugins؛ فلا يمكن تعطيله أو إزالة تثبيته.",
   "pluginManager#reasonNotBundle": "لا تُعلن هذه الحزمة (Package) عن أي Bundle، لذا لا يمكن إدارتها كـ Plugin.",
   "pluginManager#reasonNotRemovable": "هذه الحزمة (Package) ليست مملوكة للملف الشخصي، أو أن إدارة Plugins تحتاجها.",

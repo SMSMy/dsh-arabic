@@ -103,7 +103,7 @@
   "settings.webSearch#providerLegacy": "بحث DeepSeek من جانب الخادم",
   "settings.webSearch#providerLocal": "جلب مباشر",
   "settings.webSearch#providerMissing": "{id} (غير محمَّل)",
-  "settings.webSearch#providersFailed": "تعذّر تحميل قائمة المزوّدين، فقد تكون هذه القائمة ناقصة.",
+  "settings.webSearch#providersFailed": "تعذّر تحميل جميع الخيارات",
   "settings.webSearch#retry": "إعادة المحاولة",
   "settings.webSearch#searchAutoHint": "يتبع نموذج المحادثة: نماذج DeepSeek تستخدم البحث من جانب خادم DeepSeek بلا رسوم لكل بحث؛ والنماذج الأخرى تستخدم DeepSeek Search API.",
   "settings.webSearch#searchGuide": "دليل البحث والجلب",
@@ -160,5 +160,6 @@
   "creationRecommendations#unavailable": "هذا الإجراء غير متاح. تحقّق من Plugin في صفحة Plugins.",
   "creationRecommendations#unconfirmed": "النتيجة غير مؤكَّدة. أعد المحاولة للفحص.",
   "creationRecommendations#undo": "تراجع",
-  "creationRecommendations#unknown": "هذه التوصية لم تعد متاحة."
+  "creationRecommendations#unknown": "هذه التوصية لم تعد متاحة.",
+  "settings.webSearch#providersLoading": "جارٍ تحميل الخيارات…"
 }

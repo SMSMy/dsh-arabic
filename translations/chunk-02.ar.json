@@ -191,5 +191,7 @@
   "conversation#tool.preparing.content": "{kilobytes}KB",
   "conversation#tool.title.bash": "Bash",
   "conversation#tool.title.closeTerminal": "إغلاق الطرفية",
-  "conversation#tool.title.code": "الكود المصدري"
+  "conversation#tool.title.code": "الكود المصدري",
+  "conversation#queue.resume": "استئناف قائمة الانتظار",
+  "conversation#queue.resumeFailed": "فشل استئناف قائمة الانتظار. أعد المحاولة."
 }

@@ -4,7 +4,7 @@
  * It is the machine check behind the editorial rules: banned colloquial terms,
  * bureaucratic Arabic, typography, Arabic comma separators, numbered-plural
  * placeholders, {placeholder} parity with English, and byte-for-byte sync of the
- * nine preview namespaces and the common/settings.locale pair.
+ * preview namespaces and the common/settings.locale pair.
  *
  * Run: node scripts/qa-gate.mjs
  */
@@ -70,7 +70,7 @@ const separatorBad = separatorKeys.filter((id) => {
   return false
 })
 
-const PREVIEW = ['documentHtml', 'documentMarkdown', 'sidebarCodePreview', 'sidebarDocumentPreview', 'sidebarExcel', 'sidebarImage', 'sidebarOffice', 'sidebarPdf', 'sidebarSourcePreview']
+const PREVIEW = ['documentHtml', 'documentMarkdown', 'sidebarCodePreview', 'sidebarDocumentPreview', 'sidebarExcel', 'sidebarImage', 'sidebarOffice', 'sidebarPdf']
 const previewKeys = Object.keys(flat).filter((id) => id.startsWith('documentHtml#')).map((id) => id.split('#')[1]).sort()
 const previewDiff = previewKeys.filter((k) => new Set(PREVIEW.map((ns) => ar[ns]?.[k])).size !== 1)
 const baseKeys = Object.keys(ar.common || {}).sort()

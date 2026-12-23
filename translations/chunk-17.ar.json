@@ -44,10 +44,7 @@
   "cotTranslation#targetLanguageHint": "تتبع قيمة auto لغة الواجهة؛ وتعمل أيضًا رموز اللغات مثل zh وen وja.",
   "cotTranslation#bing": "Bing",
   "cotTranslation#google": "Google",
-  "cotTranslation#deepseekAccount": "DeepSeek Flash — الحساب (مدفوع)",
-  "cotTranslation#deepseekOfficial": "DeepSeek Flash — واجهة API الرسمية (مدفوع)",
   "cotTranslation#anonymousNotice": "لا يحتاج Bing وGoogle إلى تسجيل دخول أو مفتاح API للترجمة. وقد ترفض نقاط النهاية المجهولة الطلبات أو تحدّ منها.",
-  "cotTranslation#paidNotice": "كل جزء غير مخزَّن في Cache يُرسل طلبًا مدفوعًا مستقلًا إلى DeepSeek Flash عبر الحساب المحدد أو اعتمادات واجهة API الرسمية. وإعادة فتح الاستدلال تعيد استخدام النتائج المحفوظة؛ وقد يُرسل تغيير المزوّد أو اللغة أو النص المصدر أو إعدادات الطلب طلبًا مدفوعًا جديدًا.",
   "cotTranslation#privacy": "يُرسل الاستدلال الموسَّع إلى الخدمة المحددة، وقد يحتوي على كود خاص أو تفاصيل من المحادثة.",
   "cotTranslation#translating": "جارٍ ترجمة الاستدلال",
   "cotTranslation#translation": "عرض الترجمة",
@@ -66,7 +63,7 @@
   "cotTranslation#failed": "تعذّرت الترجمة. يُعرض النص الأصلي.",
   "cotTranslation#invalidProvider": "اختر خدمة ترجمة.",
   "cotTranslation#invalidLanguage": "أدخل auto أو رمز لغة مثل zh أو en أو ja.",
-  "cotTranslation#providerUnavailable": "هذا المزوّد غير متاح. اضبط حساب DeepSeek أو مزوّد واجهة API الرسمية، أو اختر خدمة متاحة.",
+  "cotTranslation#providerUnavailable": "خدمة النموذج معطّلة. اختر Bing أو Google، أو فعّل خدمة النموذج.",
   "cotTranslation#providerUnavailableOption": "{provider} — غير متاح",
   "cotTranslation#overridden": "متجاوَز",
   "cotTranslation#readOnly": "تحفظ بيئة التشغيل هذه الإعدادات للقراءة فقط.",
@@ -82,5 +79,9 @@
   "subagent#mode.external": "مهمة خارجية",
   "trajectory#details.lastAttemptError": "خطأ المحاولة الأخيرة",
   "workspace#toast.forkRequiresOpen": "افتح الجلسة الأصلية لإكمال الترحيل قبل إنشاء فرع.",
-  "workspace#toast.openForkSource": "فتح الجلسة الأصلية"
+  "workspace#toast.openForkSource": "فتح الجلسة الأصلية",
+  "cotTranslation#modelFailed": "تعذّرت الترجمة بالنموذج. يُعرض النص الأصلي. تحقّق من الاعتمادات ونموذج الترجمة في cordis.patch.yml.",
+  "cotTranslation#modelHint": "لا تُطبَّق إعدادات نموذج الترجمة إلا بعد اختيار «{selectedModel}» بوصفه خدمة الترجمة ثم الحفظ.",
+  "cotTranslation#modelNotice": "يُرسل كل جزء غير مخزَّن في Cache في طلب مستقل إلى نموذج الترجمة الذي تختاره في هذه الصفحة. وقد يفرض مزوّد النموذج رسومًا على هذه الطلبات. وعند إعادة فتح الاستدلال تُستعمل النتائج المحفوظة مجددًا إذا تطابق النص واللغتان والنموذج وإعدادات الطلب.",
+  "cotTranslation#selectedModel": "النموذج المحدد"
 }

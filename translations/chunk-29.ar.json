@@ -101,5 +101,6 @@
   "schedule.catalog#toast.clearFailed": "تعذّر مسح المهام.",
   "schedule.catalog#toast.cleared.one": "مُسحت مهمة منتهية واحدة ({count}).",
   "schedule.catalog#toast.cleared.other": "مُسحت {count} من المهام المنتهية.",
-  "schedule.catalog#toast.clearedNone": "لا مهام منتهية لمسحها."
+  "schedule.catalog#toast.clearedNone": "لا مهام منتهية لمسحها.",
+  "schedule.catalog#host.projectMissing": "مساحة عمل محذوفة"
 }

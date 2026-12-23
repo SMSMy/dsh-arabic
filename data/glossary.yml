@@ -296,6 +296,11 @@
   avoid: [موديل, موديلات, موديلًا]
   notes: Use the established Arabic term for AI models.
 
+- term: auxiliary model
+  en: Auxiliary model / Auxiliary models
+  ar: نموذج مساعد / نماذج مساعدة
+  notes: Models assigned to side tasks such as naming conversations, Timeline, and automatic reviews; distinct from the primary model (النموذج الأساسي).
+
 - term: provider
   en: provider
   ar: مزوّد
