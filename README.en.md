@@ -34,7 +34,7 @@ Or install it inside the app: **Settings → Plugins → Plugin Manager**.
 > these integration points untouched. Only a runtime older than `0.2.0` is
 > refused. The peer gate warns — it does not refuse — when the runtime is newer
 > than the last one recorded in `data/tested-runtimes.json` (newest tested:
-> **0.4.0-alpha.1** for CLI).
+> **0.4.0-rc.1**).
 
 Then, to use the Arabic interface: **Settings → General → Language → العربية**.
 The RTL layer is active for every language as soon as the plugin loads.
@@ -144,7 +144,7 @@ Registered through the official locale service (`ctx.locale.addLanguage` +
 `ctx.locale.register`), which is the mechanism the app itself uses — no DOM
 string replacement, no monkey-patching:
 
-- **83 namespaces / 5,759 keys** taken from the official DSH source
+- **83 namespaces / 5,762 keys** taken from the official DSH source
 - keys we do not translate fall back to English automatically (`fallback: 'en'`)
 - pick **العربية** in *Settings → General → Language*
 
@@ -278,7 +278,7 @@ never breaks the interface. See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 Tested against the DSH releases recorded in `data/tested-runtimes.json`:
 **0.2.0-rc.2**, **0.2.1-alpha.2**, **0.2.1-alpha.5**, **0.2.1-rc.1**,
 **0.2.1-rc.2**, **0.2.2-rc.5**, **0.2.3-alpha.2**, **0.3.0-rc.4**, **0.3.0-rc.5**,
-plus **0.4.0-alpha.1** for CLI (24 December 2026; 0.2.3-alpha.2 and 0.4.0-alpha.1 were verified from their published packages).
+**0.4.0-alpha.1** for CLI, and the newest, **0.4.0-rc.1** (27 December 2026; 0.2.3-alpha.2 and 0.4.0-alpha.1 were verified from their published packages).
 The Desktop and web shells use the same two documented-but-internal seams — the
 `webserver/index-inject` event and the client `locale` service — and the plugin
 degrades safely if either changes: the direction layer is wrapped so it can never
@@ -321,7 +321,7 @@ equivalents are unified (نموذج/نماذج, تفعيل/تعطيل vs تشغ�
 | `data/overrides.json` | pinned wording where parallel batches disagreed |
 | `data/term-map.json` | term normalization applied to every value in the pipeline |
 | `data/bidi-decisions.json` | every live-status isolation, and every mixed-script value, with its reason |
-| `data/plural-pins.json` | the pinned literal values carrying `{count}` (199 values), written by `lint-consistency --write-pins` and checked by `--strict` |
+| `data/plural-pins.json` | the pinned literal values carrying `{count}` (201 values), written by `lint-consistency --write-pins` and checked by `--strict` |
 | `data/shimmer-pins.json` | the layer stems behind the hashed class and keyframe names the activity mirror was verified against |
 | `scripts/extract-catalog.mjs` | regenerates `data/en-catalog.json` from the official upstream sources (`npm run extract`) |
 | `scripts/status.mjs` | coverage against the recorded upstream revision (`npm run status`) |

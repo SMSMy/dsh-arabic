@@ -3,6 +3,35 @@
 Every release below is published to npm through trusted publishing (OIDC) with a
 provenance attestation, and every one carries the suite results it was cut from.
 
+## 0.4.12 — 2026-12-27
+
+Follows the DSH **0.4.0-rc.1** release: the official key set was re-extracted
+from `master` (`a27af8b2726e`) and the Arabic pack is **83 namespaces /
+5,762 strings at 100%**.
+
+- **10 new strings translated**: session-detail search labels («التطابق») and
+  the incomplete-history notice, subagent counts («وكيل فرعي واحد ({count})» /
+  «وكلاء فرعيون ({count})»), the agent-team default-save warning, plugin
+  recommendation toasts (dismiss, enable and install failures), and the
+  workspace search metadata notice with its «المزيد» control. Two new `{count}`
+  values are pinned, bringing `data/plural-pins.json` to 201.
+- **4 reworded English strings updated**: `List agents` («عرض الوكلاء»),
+  `Official plugin` («Plugin رسمي»), `Search sessions` as the workspace search
+  placeholder («بحث في الجلسات»), and the models welcome notice that no longer
+  names version 0.2.
+- **7 retired keys removed** from the plugin-recommendations and workspace-search
+  batches (already-selected, heading and scope lines, and the old search
+  `hasMore` notice).
+- **Runtime record:** `0.4.0-rc.1` is now the newest tested runtime (the installed
+  desktop app); the extracted catalog comes from `master` at `a27af8b2726e`
+  (26 December 2026). README counts, README.en, the local glossary count and the
+  market metadata were updated with it.
+
+Suites: `npm run check` exit 0 — 83/5,762 · consistency lint 0 · QA Gate PASS
+(0 findings) · docs 0 mismatches · live-status 154/1/10 on record · bench 1034
+style reads (baseline 1034) · browser 10/10 · peer OK (DSH 0.4.0-rc.1) ·
+direction 67/67 · locale 33/33 · golden 45/45 · fonts 28/28.
+
 ## 0.4.11 — 2026-12-24
 
 Follows the DSH **0.3.0-rc.5** desktop and **0.4.0-alpha.1** CLI releases: the

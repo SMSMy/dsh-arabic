@@ -27,6 +27,8 @@
     "conversation#detail.providers.count": "count-neutral phrasing · per-surface review pending",
     "conversation#detail.schedule.count": "count-neutral phrasing · per-surface review pending",
     "conversation#detail.seconds": "count-neutral phrasing · per-surface review pending",
+    "conversation#detail.subagents.count.one": "count-neutral phrasing · per-surface review pending",
+    "conversation#detail.subagents.count.other": "count-neutral phrasing · per-surface review pending",
     "conversation#detail.tasks.count": "count-neutral phrasing · per-surface review pending",
     "conversation#detail.terminals.count": "count-neutral phrasing · per-surface review pending",
     "conversation#diff.expandAria": "count-neutral phrasing · per-surface review pending",

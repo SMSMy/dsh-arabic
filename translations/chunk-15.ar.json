@@ -156,10 +156,9 @@
   "workspace#row.archived": "مؤرشفة",
   "workspace#row.pinned": "مثبّتة",
   "workspace#search.clear": "مسح البحث",
-  "workspace#search.hasMore": "عرض أول {n} من النتائج. ضيّق نطاق البحث.",
   "workspace#search.noMatches": "لا توجد جلسات مطابقة",
   "workspace#search.pending": "جارٍ البحث في سجل الجلسات…",
-  "workspace#search.placeholder": "بحث في أسماء الجلسات",
+  "workspace#search.placeholder": "بحث في الجلسات",
   "workspace#search.results.aria": "نتائج البحث",
   "workspace#search.sessions.aria": "بحث في الجلسات",
   "workspace#section.sessions": "الجلسات",
@@ -191,5 +190,7 @@
   "workspace#project.folder.makeMain": "تعيين كمجلد رئيسي",
   "workspace#project.folder.remove": "إزالة {name}",
   "workspace#project.folder.unavailable": "غير متاح",
-  "workspace#project.folder.unavailableReason": "هذا المجلد مفقود أو ليس مجلدًا"
+  "workspace#project.folder.unavailableReason": "هذا المجلد مفقود أو ليس مجلدًا",
+  "workspace#search.metadataOnly": "يشمل البحث عناوين الجلسات، ومساحات العمل، ومعرّفات الجلسات فقط.",
+  "workspace#search.more": "المزيد"
 }

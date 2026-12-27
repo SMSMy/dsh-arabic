@@ -18,7 +18,7 @@
   "conversation#tool.title.inspectProviders": "فحص المزوّدين",
   "conversation#tool.title.interruptAgent": "مقاطعة الوكيل",
   "conversation#tool.title.killJob": "إلغاء مهمة خلفية",
-  "conversation#tool.title.listAgents": "عرض الوكلاء الفرعيين",
+  "conversation#tool.title.listAgents": "عرض الوكلاء",
   "conversation#tool.title.listJobs": "عرض المهام الخلفية",
   "conversation#tool.title.listModels": "عرض النماذج",
   "conversation#tool.title.listSchedules": "عرض مهام الأتمتة",

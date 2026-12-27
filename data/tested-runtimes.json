@@ -43,6 +43,10 @@
       "version": "0.4.0-alpha.1",
       "tested": "2026-12-24",
       "basis": "published CLI packages: this alpha release has no desktop build, so the host webserver, locale service, settings slot and plugin compatibility seams were read from the shipped npm code rather than exercised in a running app"
+    },
+    {
+      "version": "0.4.0-rc.1",
+      "tested": "2026-12-27"
     }
   ]
 }

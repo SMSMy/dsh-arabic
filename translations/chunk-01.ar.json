@@ -168,5 +168,9 @@
   "conversation#detail.output.lines": "الأسطر {begin}–{end} من {total}",
   "conversation#detail.output.truncated": "الإخراج مقطوع",
   "conversation#detail.plugins.count": "Plugins الديناميكية ({count})",
-  "conversation#detail.providers.count": "مزوّدو inspect ({count})"
+  "conversation#detail.providers.count": "مزوّدو inspect ({count})",
+  "conversation#detail.field.match": "التطابق",
+  "conversation#detail.matches.incomplete": "بعض سجل الجلسات غير قابل للبحث",
+  "conversation#detail.subagents.count.one": "وكيل فرعي واحد ({count})",
+  "conversation#detail.subagents.count.other": "وكلاء فرعيون ({count})"
 }
